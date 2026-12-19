@@ -208,7 +208,8 @@
             margin-bottom: 12px;
         }
 
-        .price-field {
+        .price-field,
+        .distance-field {
             position: relative;
         }
 
@@ -217,13 +218,15 @@
             font-weight: 700;
         }
 
-        .price-field input::placeholder {
+        .price-field input::placeholder,
+        .distance-field input::placeholder {
             font-size: 14px;
             font-weight: 400;
         }
 
         .price-field::before,
-        .price-field::after {
+        .price-field::after,
+        .distance-field::after {
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
@@ -240,6 +243,50 @@
         .price-field::after {
             content: "/L";
             right: 12px;
+        }
+
+        .trip-inputs {
+            border-top: 1px solid var(--border);
+            margin-top: 16px;
+            padding-top: 10px;
+        }
+
+        .trip-inputs .section-heading {
+            min-height: 40px;
+            margin-bottom: 6px;
+        }
+
+        .trip-inputs h3,
+        .detour h3 {
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .trip-inputs button {
+            color: #1d4ed8;
+            font-size: 13px;
+            padding: 10px;
+        }
+
+        .distance-field input {
+            padding-right: 42px;
+        }
+
+        .distance-field::after {
+            content: "km";
+            right: 12px;
+        }
+
+        .trip-inputs p {
+            margin: 8px 0 0;
+            font-size: 13px;
+            line-height: 1.45;
+            color: #475569;
+        }
+
+        .trip-inputs #distanceNotice {
+            color: #92400e;
+            font-weight: 700;
         }
 
         input[aria-invalid="true"] {
@@ -454,6 +501,60 @@
             margin: 0;
             line-height: 1.45;
             font-size: 15px;
+        }
+
+        .detour {
+            border-top: 1px solid rgba(255,255,255,0.25);
+            margin-top: 14px;
+            padding-top: 14px;
+        }
+
+        .detour .station-options {
+            margin: 10px 0;
+        }
+
+        .detour button {
+            background: rgba(255,255,255,0.08);
+            color: #f1f5f9;
+            border-color: rgba(255,255,255,0.35);
+            padding: 10px 4px;
+            overflow-wrap: anywhere;
+        }
+
+        .detour button.active {
+            background: white;
+            color: #1e3a8a;
+            border-color: white;
+        }
+
+        .detour button:focus-visible {
+            outline: 3px solid var(--amber);
+            outline-offset: 2px;
+        }
+
+        .detour button strong {
+            display: block;
+            margin: 4px 0;
+            font-size: 20px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .detour button small {
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        .detour .verdict {
+            display: block;
+            margin-top: 8px;
+            padding-top: 7px;
+            border-top: 1px solid rgba(148,163,184,0.5);
+            font-size: 14px;
+        }
+
+        .detour p {
+            font-size: 14px;
+            margin-top: 5px;
         }
 
         .comparison table {
@@ -783,7 +884,7 @@
                     <div class="section-heading">
                         <h2 id="priceTitle">Precio por litro</h2>
                         <label class="option">
-                            <input id="compareStations" type="checkbox" role="switch" aria-controls="stationB comparison" />
+                            <input id="compareStations" type="checkbox" role="switch" aria-controls="stationB tripInputs comparison" />
                             Comparar estaciones
                         </label>
                     </div>
@@ -801,6 +902,31 @@
                                 <input id="fuelPriceB" type="text" inputmode="numeric" aria-labelledby="priceTitle labelB" placeholder="Ej. 1480" />
                             </div>
                         </div>
+                    </div>
+
+                    <div class="trip-inputs" id="tripInputs" hidden>
+                        <div class="section-heading">
+                            <h3>Distancias opcionales</h3>
+                            <button type="button" id="clearDistances" aria-label="Borrar ambas distancias" hidden>Borrar</button>
+                        </div>
+                        <div class="price-fields">
+                            <div>
+                                <label for="distanceA">Distancia a A</label>
+                                <div class="distance-field">
+                                    <input id="distanceA" type="text" inputmode="decimal" placeholder="Ej. 2,5"
+                                           aria-label="Distancia a A en kilómetros" aria-describedby="distanceHelp distanceNotice" />
+                                </div>
+                            </div>
+                            <div>
+                                <label for="distanceB">Distancia a B</label>
+                                <div class="distance-field">
+                                    <input id="distanceB" type="text" inputmode="decimal" placeholder="Ej. 10,5"
+                                           aria-label="Distancia a B en kilómetros" aria-describedby="distanceHelp distanceNotice" />
+                                </div>
+                            </div>
+                        </div>
+                        <p id="distanceHelp">Usa los km desde el mismo punto de partida. Si cuentas el regreso, inclúyelo en ambas rutas.</p>
+                        <p id="distanceNotice" role="status" hidden></p>
                     </div>
                 </div>
 
@@ -853,6 +979,25 @@
                     <div role="status" aria-atomic="true">
                         <h2 id="comparisonTitle"></h2>
                         <p id="comparisonText"></p>
+                    </div>
+                    <div class="detour" id="detourPanel" hidden>
+                        <h3 id="detourTitle"></h3>
+                        <p id="priceBenefit" hidden></p>
+                        <div class="station-options" role="group" aria-label="Elige el tipo de recorrido">
+                            <button type="button" id="cityMode" aria-pressed="true">
+                                Ciudad
+                                <strong id="cityLimit"></strong>
+                                <small id="cityRate"></small>
+                                <span class="verdict" id="cityVerdict" hidden></span>
+                            </button>
+                            <button type="button" id="highwayMode" aria-pressed="false">
+                                Carretera
+                                <strong id="highwayLimit"></strong>
+                                <small id="highwayRate"></small>
+                                <span class="verdict" id="highwayVerdict" hidden></span>
+                            </button>
+                        </div>
+                        <p id="detourNote"></p>
                     </div>
                     <table id="comparisonTable" aria-label="Comparación de precios y beneficios" hidden>
                         <thead>
@@ -924,6 +1069,7 @@
     <script>
         var presetAmounts = [5000, 10000, 15000, 20000, 25000, 30000, 35000, 40000, 45000];
         var couponOptions = [0, 15, 30, 40, 60, 100];
+        var kmPerLiter = { city: 10.5, highway: 14.5 };
 
         var state = initialState();
 
@@ -932,6 +1078,7 @@
                 amount: 30000,
                 customAmount: "",
                 comparing: false,
+                drivingMode: "city",
                 discountsA: {
                     useCopecPay: true,
                     useJumbo: true,
@@ -966,6 +1113,85 @@
                 minimumFractionDigits: 3,
                 maximumFractionDigits: 3
             }).format(number);
+        }
+
+        function kilometers(value) {
+            if (value > 0 && value < 0.001) {
+                return "menos de 0,001 km";
+            }
+            return value.toLocaleString("es-CL", { maximumFractionDigits: 3 }) + " km";
+        }
+
+        function litersWithUnit(value) {
+            return formatLiters(value) + " L";
+        }
+
+        function literDifference(value) {
+            return value > 0 && value < 0.001 ? "menos de 0,001 L" : litersWithUnit(value);
+        }
+
+        function parseDistance(text) {
+            var value = text.trim().replace(",", ".");
+            if (!value) {
+                return null;
+            }
+            if (!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(value)) {
+                return NaN;
+            }
+            var km = Number(value);
+            return Number.isSafeInteger(Math.round(km * 1000)) ? km : NaN;
+        }
+
+        function readDistances() {
+            var inputA = document.getElementById("distanceA");
+            var inputB = document.getElementById("distanceB");
+            var a = parseDistance(inputA.value);
+            var b = parseDistance(inputB.value);
+            var notice = document.getElementById("distanceNotice");
+            var hint = "";
+            inputA.setAttribute("aria-invalid", Number.isNaN(a));
+            inputB.setAttribute("aria-invalid", Number.isNaN(b));
+            document.getElementById("clearDistances").hidden = a === null && b === null;
+            if (Number.isNaN(a) || Number.isNaN(b)) {
+                hint = "Usa distancias de 0 km o más, por ejemplo 2,5. Por ahora se compara solo el precio.";
+            } else if ((a === null) !== (b === null)) {
+                hint = "Falta la distancia a " + (a === null ? "A" : "B") +
+                    ". Por ahora se compara solo el precio.";
+            }
+            notice.hidden = !hint;
+            notice.textContent = hint;
+            return Number.isFinite(a) && Number.isFinite(b) ? { a: a, b: b } : null;
+        }
+
+        function compareTrips(litersA, litersB, distances, rate) {
+            var gain = litersA - litersB;
+            var cheaper = gain > 0 ? "A" : gain < 0 ? "B" : "";
+            var result = {
+                cheaper: cheaper,
+                best: cheaper,
+                extraLiters: Math.abs(gain),
+                limitKm: Math.abs(gain) * rate
+            };
+            if (!distances) {
+                return result;
+            }
+
+            // El tramo común se cancela. Un saldo positivo favorece a A.
+            var extraKm = distances.a - distances.b;
+            var balanceKm = gain * rate - extraKm;
+            // Evita decidir por errores de coma flotante en el punto de equilibrio.
+            if (Math.abs(balanceKm) < 1e-9) {
+                balanceKm = 0;
+            }
+            result.best = balanceKm > 0 ? "A" : balanceKm < 0 ? "B" : "";
+            result.netKm = Math.abs(balanceKm);
+            result.netLiters = result.netKm / rate;
+            result.detourKm = cheaper === "B" ? -extraKm : extraKm;
+            result.routes = [
+                { distance: distances.a, used: distances.a / rate, net: litersA - distances.a / rate },
+                { distance: distances.b, used: distances.b / rate, net: litersB - distances.b / rate }
+            ];
+            return result;
         }
 
         function onlyNumber(value) {
@@ -1241,14 +1467,61 @@
                 formatCLP(result.discountedPrice) + " por litro." + couponText + cajaText;
         }
 
+        function detourExplanation(trip) {
+            if (!trip.cheaper) {
+                return "El litro cuesta lo mismo en ambas estaciones. Solo hay ventaja si una ruta es más corta.";
+            }
+            var other = trip.cheaper === "A" ? "B" : "A";
+            if (!trip.routes) {
+                return "El ahorro se agota al recorrer esos kilómetros extra respecto de la ruta a " + other + ".";
+            }
+            if (trip.detourKm === 0) {
+                return "Ambas rutas tienen la misma distancia. Conservas todo el ahorro.";
+            }
+            if (trip.detourKm < 0) {
+                return "Además, ir a " + trip.cheaper + " acorta el recorrido en " +
+                    kilometers(-trip.detourKm) + ".";
+            }
+            var text = "Ir a " + trip.cheaper + " suma " + kilometers(trip.detourKm) +
+                " respecto de " + other + ". ";
+            if (!trip.best) {
+                return text + "El desvío consume justo el ahorro.";
+            }
+            return text + (trip.best === trip.cheaper
+                ? "El ahorro cubre el desvío." : "El desvío consume más de lo que ahorras.");
+        }
+
+        function renderDetour(trips, priceGap) {
+            var trip = trips[state.drivingMode];
+            document.getElementById("detourTitle").textContent = trip.cheaper
+                ? "Desvío máximo hacia " + trip.cheaper : "Desvío máximo por ahorro";
+            var benefit = document.getElementById("priceBenefit");
+            benefit.hidden = !trip.routes || !trip.cheaper;
+            benefit.textContent = benefit.hidden ? "" : "En " + trip.cheaper + " pagas " +
+                formatCLP(priceGap) + " menos por litro y cargas " + literDifference(trip.extraLiters) + " más.";
+
+            Object.keys(trips).forEach(function (mode) {
+                var option = trips[mode];
+                setPressed(document.getElementById(mode + "Mode"), mode === state.drivingMode);
+                document.getElementById(mode + "Limit").textContent = kilometers(option.limitKm);
+                document.getElementById(mode + "Rate").textContent = kmPerLiter[mode].toLocaleString("es-CL") + " km/L";
+                var verdict = document.getElementById(mode + "Verdict");
+                verdict.hidden = !option.routes;
+                verdict.textContent = option.best ? "Conviene " + option.best : "Empate";
+            });
+            document.getElementById("detourNote").textContent = detourExplanation(trip);
+        }
+
         function renderComparison(budget, a, b, problem) {
             var title = document.getElementById("comparisonTitle");
             var message = document.getElementById("comparisonText");
             var table = document.getElementById("comparisonTable");
             var body = document.getElementById("comparisonBody");
+            var distances = readDistances();
             body.innerHTML = "";
             table.hidden = !!problem;
             table.dataset.best = "";
+            document.getElementById("detourPanel").hidden = !!problem;
             if (problem) {
                 title.textContent = "Comparar estaciones";
                 message.textContent = problem;
@@ -1256,21 +1529,32 @@
             }
 
             var priceGap = Math.abs(a.discountedPrice - b.discountedPrice);
-            var literGap = Math.abs(a.finalLiters - b.finalLiters);
-            if (priceGap === 0) {
+            var trips = {};
+            Object.keys(kmPerLiter).forEach(function (mode) {
+                trips[mode] = compareTrips(a.finalLiters, b.finalLiters, distances, kmPerLiter[mode]);
+            });
+            var trip = trips[state.drivingMode];
+            var modeLabel = state.drivingMode === "city" ? "en ciudad" : "en carretera";
+            table.dataset.best = trip.best;
+            if (trip.routes) {
+                title.textContent = trip.best ? "Conviene la estación " + trip.best + " " + modeLabel
+                    : "Empate " + modeLabel;
+                message.textContent = trip.best
+                    ? "Después del recorrido, " + trip.best + " te deja " + literDifference(trip.netLiters) +
+                        " más que " + (trip.best === "A" ? "B" : "A") + " (" + kilometers(trip.netKm) + " de autonomía)."
+                    : "Tras descontar el consumo de cada recorrido, ambas opciones dan los mismos litros netos.";
+            } else if (priceGap === 0) {
                 title.textContent = "Ambas estaciones rinden igual";
                 message.textContent = "Con " + formatCLP(budget) + " cargas " +
-                    formatLiters(a.finalLiters) + " L en cualquiera de las dos.";
+                    litersWithUnit(a.finalLiters) + " en cualquiera de las dos.";
             } else {
-                var best = a.discountedPrice < b.discountedPrice ? "A" : "B";
-                table.dataset.best = best;
-                title.textContent = "Conviene la estación " + best;
-                var extra = literGap < 0.001 ? "menos de 0,001" : formatLiters(literGap);
+                title.textContent = "Por precio conviene la estación " + trip.best;
                 message.textContent = "Pagas " + formatCLP(priceGap) + " menos por litro y con " +
-                    formatCLP(budget) + " cargas " + extra + " L más.";
+                    formatCLP(budget) + " cargas " + literDifference(trip.extraLiters) + " más.";
             }
+            renderDetour(trips, priceGap);
 
-            function addRow(label, key, highlight) {
+            function addRow(label, key, highlight, format, results) {
                 var row = document.createElement("tr");
                 if (highlight) {
                     row.className = "key-row";
@@ -1279,10 +1563,9 @@
                 header.scope = "row";
                 header.textContent = label;
                 row.appendChild(header);
-                [a, b].forEach(function (result) {
+                (results || [a, b]).forEach(function (result) {
                     var cell = document.createElement("td");
-                    cell.textContent = key === "finalLiters"
-                        ? formatLiters(result[key]) + " L" : formatCLP(result[key]);
+                    cell.textContent = (format || formatCLP)(result[key]);
                     row.appendChild(cell);
                 });
                 body.appendChild(row);
@@ -1290,10 +1573,15 @@
             addRow("Precio en bomba por litro", "fuelPrice");
             addRow("Descuento por litro", "totalDiscount");
             addRow("Precio final por litro", "discountedPrice", true);
-            addRow("Litros estimados", "finalLiters", true);
-            addRow("Ahorro total", "extraAmountFromDiscount");
+            addRow("Litros estimados", "finalLiters", true, litersWithUnit);
+            addRow("Ahorro en la bomba", "extraAmountFromDiscount");
             addRow("Monto a pedir", "finalAskAmount", true);
             addRow("Pago estimado", "finalAmountToPay");
+            if (trip.routes) {
+                addRow("Distancia", "distance", false, kilometers, trip.routes);
+                addRow("Consumo del trayecto", "used", false, litersWithUnit, trip.routes);
+                addRow("Litros netos", "net", true, litersWithUnit, trip.routes);
+            }
         }
 
         function selectStation(prefix, station) {
@@ -1315,6 +1603,7 @@
             document.getElementById("fuelPrice").setAttribute("aria-labelledby",
                 state.comparing ? "priceTitle labelA" : "priceTitle");
             document.getElementById("stationB").hidden = !state.comparing;
+            document.getElementById("tripInputs").hidden = !state.comparing;
             document.getElementById("sharedOption").hidden = !state.comparing;
             document.getElementById("sharedDiscounts").checked = !state.discountsB;
             document.getElementById("discountStations").hidden = !state.comparing || !state.discountsB;
@@ -1349,8 +1638,21 @@
                 render();
             });
 
-            document.getElementById("fuelPrice").addEventListener("input", render);
-            document.getElementById("fuelPriceB").addEventListener("input", render);
+            ["fuelPrice", "fuelPriceB", "distanceA", "distanceB"].forEach(function (id) {
+                document.getElementById(id).addEventListener("input", render);
+            });
+
+            Object.keys(kmPerLiter).forEach(function (mode) {
+                document.getElementById(mode + "Mode").addEventListener("click", function () {
+                    state.drivingMode = mode;
+                    render();
+                });
+            });
+
+            document.getElementById("clearDistances").addEventListener("click", function () {
+                clearDistances();
+                render();
+            });
 
             document.getElementById("compareStations").addEventListener("change", function (event) {
                 state.comparing = event.target.checked;
@@ -1438,9 +1740,15 @@
                 document.getElementById("customAmount").value = "";
                 document.getElementById("fuelPrice").value = document.getElementById("fuelPrice").defaultValue;
                 document.getElementById("fuelPriceB").value = "";
+                clearDistances();
 
                 render();
             });
+        }
+
+        function clearDistances() {
+            document.getElementById("distanceA").value = "";
+            document.getElementById("distanceB").value = "";
         }
 
         createAmountButtons();
