@@ -1,1760 +1,999 @@
-﻿<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<html lang="es-CL">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Combustible</title>
-
-    <link rel="apple-touch-icon" href="iconobencina.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="iconobencina.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="iconobencina.png">
-
-    <style>
-        :root {
-            --bg: #eef6ff;
-            --bg-2: #fff7ed;
-            --card: #ffffff;
-            --text: #0f172a;
-            --muted: #64748b;
-            --border: #dbe3ef;
-            --primary: #0f172a;
-            --blue: #2563eb;
-            --orange: #f97316;
-            --green: #16a34a;
-            --purple: #7c3aed;
-            --amber: #f59e0b;
-            --red: #dc2626;
-            --soft-blue: #dbeafe;
-            --soft-orange: #ffedd5;
-            --soft-green: #dcfce7;
-            --soft-purple: #ede9fe;
-            --soft-amber: #fef3c7;
-            --radius: 18px;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        [hidden] {
-            display: none !important;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            background: radial-gradient(circle at top left, var(--soft-orange), transparent 34%), radial-gradient(circle at top right, var(--soft-blue), transparent 32%), linear-gradient(135deg, var(--bg), var(--bg-2));
-            color: var(--text);
-            min-height: 100vh;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 1120px;
-            margin: 0 auto;
-            padding: 18px;
-        }
-
-        .header {
-            background: linear-gradient(135deg, #0f172a, #1d4ed8);
-            color: white;
-            border-radius: 26px;
-            padding: 24px;
-            margin-bottom: 18px;
-            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18);
-            position: relative;
-            overflow: hidden;
-        }
-
-            .header:after {
-                content: "";
-                position: absolute;
-                right: -40px;
-                top: -40px;
-                width: 160px;
-                height: 160px;
-                border-radius: 999px;
-                background: rgba(249, 115, 22, 0.35);
-            }
-
-            .header h1 {
-                margin: 0;
-                font-size: 30px;
-                line-height: 1.15;
-                position: relative;
-                z-index: 1;
-            }
-
-            .header p {
-                margin: 8px 0 0;
-                color: #dbeafe;
-                font-size: 15px;
-                position: relative;
-                z-index: 1;
-            }
-
-        .grid {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-            gap: 18px;
-            align-items: start;
-        }
-
-        .card {
-            background: rgba(255, 255, 255, 0.92);
-            border: 1px solid rgba(219, 227, 239, 0.95);
-            border-radius: 24px;
-            padding: 20px;
-            margin-bottom: 18px;
-            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
-            backdrop-filter: blur(8px);
-        }
-
-        h2 {
-            margin: 0 0 14px;
-            font-size: 20px;
-        }
-
-        label {
-            display: block;
-            font-size: 14px;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-
-        input[type="text"] {
-            width: 100%;
-            height: 48px;
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 0 14px;
-            font-size: 18px;
-            outline: none;
-            background: #ffffff;
-        }
-
-            input[type="text"]:focus {
-                border-color: var(--blue);
-                box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
-            }
-
-        .section-heading {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 6px 12px;
-            margin-bottom: 12px;
-        }
-
-        .section-heading h2,
-        .section-heading label {
-            margin: 0;
-        }
-
-        .option {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-            min-height: 40px;
-            color: #1d4ed8;
-            cursor: pointer;
-        }
-
-        .option input {
-            margin: 0;
-            width: 19px;
-            height: 19px;
-            accent-color: var(--blue);
-            cursor: pointer;
-        }
-
-        .option input[role="switch"] {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 42px;
-            height: 24px;
-            padding: 3px;
-            border: none;
-            border-radius: 16px;
-            background: var(--muted);
-        }
-
-        .option input[role="switch"]::before {
-            content: "";
-            display: block;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: white;
-        }
-
-        .option input[role="switch"]:checked {
-            background: var(--blue);
-        }
-
-        .option input[role="switch"]:checked::before {
-            transform: translateX(18px);
-        }
-
-        .station-options,
-        .comparing .price-fields {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
-        }
-
-        .station-options {
-            margin-bottom: 12px;
-        }
-
-        .price-field,
-        .distance-field {
-            position: relative;
-        }
-
-        .price-field input {
-            padding: 0 32px 0 26px;
-            font-weight: 700;
-        }
-
-        .price-field input::placeholder,
-        .distance-field input::placeholder {
-            font-size: 14px;
-            font-weight: 400;
-        }
-
-        .price-field::before,
-        .price-field::after,
-        .distance-field::after {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--muted);
-            font-size: 15px;
-            pointer-events: none;
-        }
-
-        .price-field::before {
-            content: "$";
-            left: 12px;
-        }
-
-        .price-field::after {
-            content: "/L";
-            right: 12px;
-        }
-
-        .trip-inputs {
-            border-top: 1px solid var(--border);
-            margin-top: 16px;
-            padding-top: 10px;
-        }
-
-        .trip-inputs .section-heading {
-            min-height: 40px;
-            margin-bottom: 6px;
-        }
-
-        .trip-inputs h3,
-        .detour h3 {
-            font-size: 16px;
-            margin: 0;
-        }
-
-        .trip-inputs button {
-            color: #1d4ed8;
-            font-size: 13px;
-            padding: 10px;
-        }
-
-        .distance-field input {
-            padding-right: 42px;
-        }
-
-        .distance-field::after {
-            content: "km";
-            right: 12px;
-        }
-
-        .trip-inputs p {
-            margin: 8px 0 0;
-            font-size: 13px;
-            line-height: 1.45;
-            color: #475569;
-        }
-
-        .trip-inputs #distanceNotice {
-            color: #92400e;
-            font-weight: 700;
-        }
-
-        input[aria-invalid="true"] {
-            border-color: var(--red);
-        }
-
-        .amounts,
-        .coupons {
-            display: grid;
-            gap: 10px;
-            margin-bottom: 18px;
-        }
-
-        .amounts {
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-        }
-
-        .amounts button {
-            padding-inline: 4px;
-        }
-
-        .coupons {
-            grid-template-columns: repeat(3, 1fr);
-        }
-
-        button {
-            border: 1px solid var(--border);
-            background: white;
-            color: var(--text);
-            border-radius: 14px;
-            padding: 13px 10px;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.18s ease;
-        }
-
-            button:hover {
-                transform: translateY(-1px);
-                border-color: var(--blue);
-                box-shadow: 0 8px 16px rgba(37, 99, 235, 0.12);
-            }
-
-            button:disabled {
-                opacity: 0.45;
-                cursor: not-allowed;
-                transform: none;
-                box-shadow: none;
-            }
-
-            button.active {
-                background: linear-gradient(135deg, var(--blue), #1d4ed8);
-                color: white;
-                border-color: var(--blue);
-            }
-
-        .discount {
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            text-align: left;
-            margin-bottom: 10px;
-            padding: 15px;
-            border-left-width: 6px;
-        }
-
-            .discount.copec {
-                border-left-color: var(--orange);
-            }
-
-            .discount.jumbo {
-                border-left-color: var(--green);
-            }
-
-            .discount.scotia {
-                border-left-color: var(--blue);
-            }
-
-            .discount.caja {
-                border-left-color: var(--purple);
-            }
-
-            .discount small {
-                display: block;
-                margin-top: 4px;
-                color: var(--muted);
-                font-weight: 400;
-                line-height: 1.35;
-            }
-
-            .discount.active {
-                color: white;
-                border-color: transparent;
-            }
-
-            .discount.copec.active {
-                background: linear-gradient(135deg, var(--orange), #ea580c);
-            }
-
-            .discount.jumbo.active {
-                background: linear-gradient(135deg, var(--green), #15803d);
-            }
-
-            .discount.scotia.active {
-                background: linear-gradient(135deg, var(--blue), #1d4ed8);
-            }
-
-            .discount.caja.active {
-                background: linear-gradient(135deg, var(--purple), #6d28d9);
-            }
-
-            .discount.active small {
-                color: rgba(255,255,255,0.82);
-            }
-
-        .coupon-title {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            margin: 18px 0 10px;
-        }
-
-            .coupon-title span {
-                font-size: 13px;
-                color: var(--muted);
-                font-weight: 700;
-            }
-
-        .coupon-btn.active {
-            background: linear-gradient(135deg, var(--amber), var(--orange));
-            border-color: var(--orange);
-        }
-
-        .result {
-            background: linear-gradient(135deg, #0f172a, #1e293b 55%, #ea580c);
-            color: white;
-            border-radius: 24px;
-            padding: 22px;
-            margin-bottom: 18px;
-            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18);
-        }
-
-            .result .label {
-                color: #e2e8f0;
-                font-size: 14px;
-            }
-
-            .result .main {
-                font-size: 42px;
-                font-weight: 800;
-                margin: 6px 0 18px;
-                line-height: 1;
-                word-break: break-word;
-            }
-
-        .result-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-        }
-
-        .metric {
-            background: rgba(255,255,255,0.12);
-            border: 1px solid rgba(255,255,255,0.12);
-            border-radius: 16px;
-            padding: 14px;
-        }
-
-            .metric span {
-                display: block;
-                color: #dbeafe;
-                font-size: 12px;
-                text-transform: uppercase;
-                letter-spacing: 0.04em;
-            }
-
-            .metric strong {
-                display: block;
-                margin-top: 6px;
-                font-size: 22px;
-                word-break: break-word;
-            }
-
-        .summary {
-            background: rgba(255,255,255,0.95);
-            color: var(--text);
-            border-radius: 16px;
-            padding: 14px;
-            margin-top: 14px;
-            font-size: 14px;
-            line-height: 1.45;
-        }
-
-            .summary strong {
-                display: block;
-                margin-bottom: 5px;
-            }
-
-        .comparison {
-            background: linear-gradient(135deg, #0f172a, #1e3a8a);
-        }
-
-        .comparison h2 {
-            margin-bottom: 6px;
-            font-size: 23px;
-        }
-
-        .comparison p {
-            color: #dbeafe;
-            margin: 0;
-            line-height: 1.45;
-            font-size: 15px;
-        }
-
-        .detour {
-            border-top: 1px solid rgba(255,255,255,0.25);
-            margin-top: 14px;
-            padding-top: 14px;
-        }
-
-        .detour .station-options {
-            margin: 10px 0;
-        }
-
-        .detour button {
-            background: rgba(255,255,255,0.08);
-            color: #f1f5f9;
-            border-color: rgba(255,255,255,0.35);
-            padding: 10px 4px;
-            overflow-wrap: anywhere;
-        }
-
-        .detour button.active {
-            background: white;
-            color: #1e3a8a;
-            border-color: white;
-        }
-
-        .detour button:focus-visible {
-            outline: 3px solid var(--amber);
-            outline-offset: 2px;
-        }
-
-        .detour button strong {
-            display: block;
-            margin: 4px 0;
-            font-size: 20px;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .detour button small {
-            font-size: 13px;
-            font-weight: 400;
-        }
-
-        .detour .verdict {
-            display: block;
-            margin-top: 8px;
-            padding-top: 7px;
-            border-top: 1px solid rgba(148,163,184,0.5);
-            font-size: 14px;
-        }
-
-        .detour p {
-            font-size: 14px;
-            margin-top: 5px;
-        }
-
-        .comparison table {
-            width: 100%;
-            table-layout: fixed;
-            margin-top: 16px;
-            background: white;
-            border-spacing: 0;
-            border-radius: 14px;
-            overflow: hidden;
-            font-size: 15px;
-            color: var(--text);
-            font-variant-numeric: tabular-nums;
-        }
-
-        .comparison th,
-        .comparison td {
-            padding: 13px 8px;
-            text-align: center;
-            overflow-wrap: anywhere;
-        }
-
-        .comparison th:first-child {
-            width: 40%;
-            text-align: left;
-            padding-left: 14px;
-        }
-
-        .comparison thead {
-            background: #eff6ff;
-            color: #1e3a8a;
-        }
-
-        .comparison tbody th {
-            font-weight: 400;
-            color: #475569;
-        }
-
-        .comparison tbody tr + tr > * {
-            border-top: 1px solid #e2e8f0;
-        }
-
-        .comparison tr.key-row > * {
-            font-weight: 700;
-            color: var(--text);
-        }
-
-        .comparison [data-best="A"] tr > :nth-child(2),
-        .comparison [data-best="B"] tr > :nth-child(3) {
-            background: #ecfdf5;
-            color: #065f46;
-        }
-
-        .comparison [data-best="A"] thead th:nth-child(2),
-        .comparison [data-best="B"] thead th:nth-child(3) {
-            background: #047857;
-            color: white;
-        }
-
-        .info {
-            background: linear-gradient(135deg, var(--soft-blue), var(--soft-orange));
-            border-radius: 16px;
-            padding: 14px;
-            font-size: 14px;
-            color: #334155;
-            line-height: 1.45;
-            margin-bottom: 14px;
-        }
-
-        .actions {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-            .actions button:first-child {
-                background: linear-gradient(135deg, var(--blue), #1d4ed8);
-                color: white;
-                border-color: var(--blue);
-            }
-
-        .iterations-wrap {
-            display: none;
-            margin-top: 16px;
-            width: 100%;
-        }
-
-        .iterations-list {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 12px;
-            width: 100%;
-        }
-
-        .iteration-card {
-            width: 100%;
-            max-width: 100%;
-            overflow: hidden;
-            border-radius: 18px;
-            border: 1px solid var(--border);
-            background: #ffffff;
-            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
-        }
-
-        .iteration-card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            padding: 12px 14px;
-            background: linear-gradient(135deg, var(--soft-blue), #ffffff);
-            border-bottom: 1px solid #edf2f7;
-        }
-
-        .iteration-title {
-            font-size: 15px;
-            font-weight: 800;
-            color: var(--text);
-        }
-
-        .iteration-pill {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 68px;
-            border-radius: 999px;
-            padding: 5px 9px;
-            background: var(--soft-green);
-            color: #166534;
-            font-size: 12px;
-            font-weight: 800;
-            white-space: nowrap;
-        }
-
-        .iteration-body {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
-            padding: 14px;
-        }
-
-        .iteration-item {
-            min-width: 0;
-            border-radius: 14px;
-            background: #f8fafc;
-            padding: 10px;
-            border: 1px solid #eef2f7;
-        }
-
-            .iteration-item.full {
-                grid-column: 1 / -1;
-                background: var(--soft-amber);
-                border-color: #fde68a;
-            }
-
-            .iteration-item span {
-                display: block;
-                margin-bottom: 5px;
-                color: var(--muted);
-                font-size: 11px;
-                line-height: 1.2;
-                text-transform: uppercase;
-                letter-spacing: 0.04em;
-                font-weight: 800;
-            }
-
-            .iteration-item strong {
-                display: block;
-                color: var(--text);
-                font-size: 16px;
-                line-height: 1.2;
-                word-break: break-word;
-            }
-
-        .badge {
-            display: inline-block;
-            background: #ffffff;
-            color: var(--primary);
-            border-radius: 999px;
-            padding: 5px 10px;
-            font-size: 12px;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .field-space {
-            margin-top: 14px;
-        }
-
-        .warning {
-            display: none;
-            margin-top: 12px;
-            padding: 12px;
-            border-radius: 14px;
-            background: #fef3c7;
-            color: #92400e;
-            font-size: 13px;
-            line-height: 1.35;
-            font-weight: 700;
-        }
-
-        @media (max-width: 840px) {
-            .grid {
-                grid-template-columns: minmax(0, 1fr);
-            }
-
-            /* En el teléfono, el resultado queda justo bajo los dos precios. */
-            .grid.comparing {
-                gap: 0;
-            }
-
-            .comparing .inputs,
-            .comparing .outputs {
-                display: contents;
-            }
-
-            .comparing #discountCard {
-                order: 1;
-            }
-
-            .comparing #calculationDetails {
-                order: 2;
-            }
-
-            .amounts {
-                grid-template-columns: repeat(3, 1fr);
-            }
-
-            .result .main {
-                font-size: 34px;
-            }
-        }
-
-        @media (max-width: 520px) {
-            .container {
-                padding: 12px;
-            }
-
-            .header,
-            .card,
-            .result {
-                border-radius: 18px;
-                padding: 16px;
-            }
-
-                .header h1 {
-                    font-size: 24px;
-                }
-
-            .coupons {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .amounts button {
-                font-size: 14px;
-            }
-
-            .section-heading h2 {
-                font-size: 18px;
-            }
-
-            .comparison h2 {
-                font-size: 20px;
-            }
-
-            .comparison table {
-                font-size: 13px;
-            }
-
-            .comparison th,
-            .comparison td {
-                padding: 11px 3px;
-            }
-
-            .comparison th:first-child {
-                width: 38%;
-                padding-left: 8px;
-            }
-
-            .result-grid,
-            .actions {
-                grid-template-columns: 1fr;
-            }
-
-            .iteration-body {
-                grid-template-columns: 1fr;
-                gap: 8px;
-                padding: 12px;
-            }
-
-            .iteration-card-header {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .iteration-pill {
-                min-width: auto;
-            }
-
-            .iteration-item.full {
-                grid-column: auto;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171c1b" media="(prefers-color-scheme: dark)">
+<title>Combustible</title>
+<link rel="apple-touch-icon" href="iconobencina.png">
+<link rel="icon" type="image/png" sizes="512x512" href="iconobencina.png">
+<link rel="icon" type="image/png" sizes="192x192" href="iconobencina.png">
+<style>
+/* Ruta */
+:root {
+    color-scheme: light dark;
+    --paper: #f7f4ed;
+    --face: #fffefa;
+    --ink: #143b36;
+    --faint: #526c63;
+    --stroke: #deded3;
+    --entry: #f6f5ee;
+    --select: #15594b;
+    --selected-ink: #fff;
+    --weak: #e0ede6;
+    --mint: #046047;
+    --pastel: #e1f4e7;
+    --redink: #aa3216;
+    --gap: 12px;
+    --pad: 15px;
+    --corners: 19px;
+    --line: 44px;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --paper: #171c1b;
+        --face: #242d29;
+        --ink: #eff8f3;
+        --faint: #b9cfc6;
+        --stroke: #41514a;
+        --entry: #161e1a;
+        --select: #a6e4c8;
+        --selected-ink: #0b3329;
+        --weak: #28443c;
+        --mint: #8de6c3;
+        --pastel: #214637;
+        --redink: #ffac95;
+    }
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {
+    margin:0;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    -webkit-text-size-adjust:100%;
+    font: 500 14px/1.24 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.12px;
+}
+button,input,label,h1,p {font:inherit;color:inherit;margin:0;letter-spacing:inherit}
+button,label[for] {cursor:pointer}
+button:focus-visible,input:focus-visible {outline:2px solid var(--select);outline-offset:2px}
+button svg {pointer-events:none}
+b,strong {font-weight:700}
+.fuel-phone {width:100%;max-width:456px;margin:0 auto;background:var(--paper)}
+.sheet-open {overflow:hidden}
+button {
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    padding:0 10px;min-width:0;min-height:var(--line);border:0;
+    background:none;border-radius:12px;touch-action:manipulation;
+    text-align:center;font-weight:650;line-height:1.17;
+}
+button:active{filter:brightness(.93)}
+i,svg{display:inline-block;flex:none;vertical-align:middle}
+.fx-screen{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);padding:12px var(--pad) 16px}
+.fx-row, .fx-head, .fx-brand, .fx-head-actions,
+.fx-note, .fx-lead, .fx-card-head{
+    display:flex;align-items:center;gap:7px
+}
+.fx-head, .fx-row{justify-content:space-between}
+.fx-head{min-height:44px}
+.fx-brand{font-size:19px;font-weight:750;letter-spacing:-.75px;gap:0}
+.fx-logo{margin-right:8px}
+.fx-logo,.fx-compass{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--select);color:var(--selected-ink)}
+.fx-head-actions{gap:3px}
+.fx-toggle{gap:0;font-size:13px;padding:0 6px;font-weight:600}
+.fx-switch{margin-left:6px;display:flex;align-items:center;width:36px;height:22px;border-radius:22px;padding:3px;background:var(--faint);flex:none}
+.fx-switch::before{content:"";width:16px;height:16px;border-radius:50%;background:white;box-shadow:0 1px 3px #0002}
+[aria-pressed=true] .fx-switch{justify-content:flex-end;background:var(--select)}
+[aria-pressed=true] .fx-switch::before{background:var(--selected-ink)}
+.fx-icon{width:44px;flex:none;padding:0;background:var(--face);border:1px solid var(--stroke);border-radius:14px}
+.fx-money, .fx-row > div{min-width:0}
+.fx-budget{gap:8px;min-height:58px}
+.fx-budget>div:first-child{flex:1}
+.fx-budget .fx-muted{padding-left:3px}
+.fx-muted{color:var(--faint);font-size:13px}
+.fx-mode{display:flex;padding:3px;border:1px solid var(--stroke);border-radius:15px;background:var(--face)}
+.fx-mode button{font-size:13px;padding:0 12px;flex:auto}
+.fx-mode [aria-pressed=true],
+.fx-picks [aria-pressed=true]{background:var(--select);color:var(--selected-ink)}
+.fx-field{
+    display:flex;align-items:center;gap:2px;min-height:var(--line);min-width:0;padding:0 9px;border-radius:11px;
+    border:1px solid var(--stroke);background:var(--entry);font-size:14px;font-weight:620;color:var(--faint)
+}
+.fx-field input{
+    appearance:none;display:block;flex:1 1 0;min-width:0;width:100%;padding:0 1px;min-height:42px;
+    border:none;background:transparent;text-align:center;
+    font-size:17px;font-weight:700;letter-spacing:-.45px;color:var(--ink);border-radius:6px
+}
+.fx-field:focus-within{border-color:var(--select)}
+.fx-field:has([aria-invalid=true]){border-color:var(--redink)}
+.fx-money input[aria-invalid=true]{box-shadow:inset 0 -2px var(--redink)}
+.fx-field input::placeholder{font-size:14px;color:var(--faint);font-weight:500}
+.fx-money{background:transparent;border:0;color:var(--ink);font-size:24px;font-weight:730;padding:0 2px;gap:0}
+.fx-money input{font-size:26px;letter-spacing:-1px;text-align:left;min-height:44px}
+
+.fx-marker svg{margin-right:4px}
+.fx-marker{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:26px;font-weight:750;border-radius:9px;background:var(--entry);gap:0;padding:0 9px;color:var(--faint)}
+.fx-best{color:var(--mint);background:var(--pastel)}
+.fx-land{
+    padding:17px;position:relative;overflow:hidden;isolation:isolate;border-radius:var(--corners);
+    font-weight:550;font-size:14px;overflow-wrap:anywhere;
+}
+.fx-price{display:block;line-height:1.03;letter-spacing:-2.2px;margin:6px 0 7px;font-size:clamp(32px,11.5vw,46px);font-weight:760}
+.fx-lead{font-weight:650}
+.fx-note{margin-top:10px;padding-top:10px;border-top:1px solid #ffffff40;font-size:13px;line-height:1.3}
+.fx-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px}
+.fx-actions svg:first-child,.fx-soft svg,.fx-tick,.fx-note svg{margin-right:6px}
+.fx-actions button,.fx-soft,.fx-note,.fx-discount-list .fx-promo{gap:0}
+.fx-actions button,.fx-soft,.fx-picks button{
+    border:1px solid var(--stroke);min-height:46px;background:var(--face);font-size:13px
+}
+.fx-actions .fx-promos{justify-content:space-between}
+.fx-promos svg:last-child{margin-left:3px}
+.fx-promos [data-slot]{display:flex;align-items:center;gap:4px;flex:1;justify-content:space-between;flex-wrap:wrap}
+.fx-promos b{color:var(--select)}
+.fx-promos [data-lucide]{color:var(--select)}
+.fx-invalid svg{margin-right:10px}
+.fx-invalid{display:flex;align-items:center;min-height:72px;font-weight:650;font-size:17px}
+.fx-land{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(125deg,#0d413a,#155c4b);color:#fffdf5}
+.fx-land strong{font-size:25px;line-height:1.08;letter-spacing:-.9px}
+.fx-compass{background:#ffffff1b;color:#ffcc8e;border-radius:50%}
+.fx-land .fx-lead{margin:3px 0 0;font-size:15px;color:#caf9dd}
+.fx-gauge{margin-top:16px;font-size:13px}
+.fx-gauge b{font-size:15px}
+.fx-track{position:relative;height:7px;border-radius:9px;background:#ffffff3d;margin:12px 6px 10px}
+.fx-track>span{position:absolute;top:0;bottom:0;border-radius:8px}
+.fx-track-run{left:0;background:#86e3ba}
+.fx-track-over{right:0;background:#ffac71}
+.fx-track-cap{width:2px;background:white;height:17px;transform:translate(-50%,-5px)}
+.fx-track-pin{background:white;width:13px;height:13px;transform:translate(-50%,-3px);box-shadow:0 1px 4px #03251e66}
+.fx-track-label{color:#eaf6f1;font-size:12px}
+.fx-over{color:#ffd2ac;font-weight:700}
+.fx-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fx-one{grid-template-columns:minmax(0,1fr)}
+.fx-stop-card{
+    background:var(--face);border:1px solid var(--stroke);border-radius:var(--corners);
+    padding:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px
+}
+.fx-stop-card.fx-selected{box-shadow:inset 0 0 0 1px var(--select);border-color:var(--select)}
+.fx-card-head>span:first-child{font-weight:650}
+.fx-card-head{justify-content:space-between}
+.fx-card-input>label:first-child,.fx-card-ask>span{display:block;color:var(--faint);font-size:12px;margin-bottom:4px}
+.fx-card-ask{border-top:1px solid var(--stroke);padding-top:9px}
+.fx-card-ask>span{display:flex;flex-wrap:wrap;gap:3px;justify-content:space-between}
+.fx-card-ask small{font-size:inherit}
+.fx-card-ask b{overflow-wrap:anywhere;font-size:22px;letter-spacing:-.8px}
+.fx-selected .fx-card-ask b{color:var(--mint)}
+.fx-one .fx-card-ask{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.fx-one .fx-card-ask>span{font-size:14px;margin:0}
+.fx-one .fx-card-ask b{color:var(--mint)}
+.fx-invalid p{margin-top:8px;color:#caf9dd;font-size:14px;font-weight:500;line-height:1.4}
+.fx-land.fx-compare{min-height:176px}
+.fx-land.fx-single{min-height:190px}
+.fx-single .fx-row strong{font-size:17px;letter-spacing:-.35px}
+.fx-save-warning{font-size:13px;color:var(--redink)}
+.fx-announcement{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+
+/* Preferencias y detalle fuera de la pantalla principal. */
+.fx-overlay{
+    position:fixed;top:0;left:0;right:0;bottom:0;z-index:3;background:rgba(4,18,29,.46);
+    display:flex;align-items:flex-end;justify-content:center;overscroll-behavior:contain;
+}
+.fx-pane{
+    width:100%;max-width:456px;background:var(--face);color:var(--ink);border-radius:24px 24px 0 0;
+    max-height:calc(100vh - 8px);
+    padding:13px 16px max(16px,env(safe-area-inset-bottom));box-shadow:0 -12px 35px #0001;display:flex;flex-direction:column
+}
+@supports (height:100dvh) {
+    .fx-pane{max-height:calc(100dvh - 8px - env(safe-area-inset-top))}
+}
+.fx-sheet-body{margin:12px 0}
+.fx-sheet-head strong{font-size:19px;letter-spacing:-.5px}
+.fx-sheet-body{overflow:auto;min-height:0;overscroll-behavior:contain;display:grid;gap:9px;line-height:1.38;min-width:0}
+.fx-sheet-body .fx-line{width:100%;border-radius:0;border-bottom:1px solid var(--stroke);justify-content:space-between;padding:0 3px 5px}
+.fx-sheet-body .fx-danger{color:var(--redink)}
+.fx-pane .fx-close,.fx-pane .fx-reset{background:var(--select);color:var(--selected-ink);min-height:46px}
+.fx-pane .fx-reset{background:var(--entry);color:var(--redink)}
+.fx-pane .fx-wide{justify-content:space-between}
+.fx-discount-list{display:grid;gap:4px}
+.fx-discount-list .fx-promo{justify-content:flex-start;font-size:14px;border:1px solid var(--stroke)}
+.fx-promo b{margin-left:auto}
+.fx-discount-list [aria-pressed=true]{background:var(--weak);color:var(--select);border-color:transparent}
+.fx-tick{width:20px;height:20px;display:grid;place-items:center;border:1px solid var(--stroke);border-radius:6px}
+[aria-pressed=true] .fx-tick{background:var(--select);color:var(--selected-ink);border-color:var(--select)}
+.fx-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.fx-picks button{padding-inline:2px}
+.fx-pair,.fx-limit-box{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fx-pair p{margin-bottom:6px;font-size:13px}
+.fx-sheet-total,.fx-limit-box>div{overflow-wrap:anywhere;background:var(--weak);color:var(--select);padding:12px;border-radius:11px;font-weight:700}
+.fx-limit-box>div{display:grid;gap:4px;padding:10px}
+.fx-limit-box span,.fx-limit-box small{font-size:12px;font-weight:550}
+.fx-table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.2}
+.fx-table th,.fx-table td{padding:6px 2px;text-align:right;border-bottom:1px solid var(--stroke);overflow-wrap:anywhere}
+.fx-table th:first-child{text-align:left}
+.fx-table tbody th{color:var(--faint);font-weight:500}
+.fx-table td{font-weight:650}
+@media (max-width: 359px){
+    .fx-screen{--pad:11px;--gap:10px}
+    .fx-brand{font-size:17px}
+    .fx-logo{width:30px;height:30px}
+    .fx-toggle{padding-inline:2px;font-size:12px}
+    .fx-mode button{padding:0 8px}
+    .fx-note{font-size:12px}
+    .fx-money input{font-size:21px}
+    .fx-actions button{font-size:12px;padding-inline:7px}
+    .fx-promos svg:last-child{display:none}
+    .fx-field:not(.fx-money){padding-inline:6px}
+    .fx-land,.fx-stop-card{padding:12px}
+    .fx-columns{gap:7px}
+    .fx-stop-card{padding:9px}
+    .fx-card-head{font-size:13px;gap:2px}
+    .fx-marker{padding:0 6px}
+    .fx-card-ask b{font-size:20px}
+}
+@media (max-width: 306px) {
+    .fx-logo,.fx-promos svg:first-child{display:none}
+    .fx-budget{flex-wrap:wrap}
+    .fx-budget>div:first-child{min-width:110px}
+    .fx-card-head .fx-marker{min-width:18px;padding:0 3px}
+}
+
+@media (min-width:480px) {
+    body {background:var(--weak);display:grid;min-height:100vh;min-height:100svh;align-items:center}
+    main {padding:14px 0}
+    .fuel-phone {border-radius:29px;box-shadow:0 0 0 1px var(--stroke),0 13px 30px -13px #112b2438}
+    .fx-overlay {align-items:center}
+    .fx-pane {border-radius:24px}
+}
+@media (max-height:740px) {
+    .fx-screen{--gap:8px;padding-top:6px;padding-bottom:9px}
+    .fx-land{padding:13px 15px}
+    .fx-land.fx-compare{min-height:160px}
+    .fx-stop-card{gap:6px;padding-block:9px}
+    .fx-note{padding-top:7px;margin-top:8px}
+    .fx-gauge{margin-top:10px}
+}
+@media (max-height:664px) {
+    .fx-screen{--gap:6px;padding-block:4px 6px}
+    .fx-brand{font-size:17px}
+    .fx-gauge .fx-track{margin-block:8px}
+    .fx-land{padding:10px 13px}
+    .fx-land.fx-compare{min-height:139px}
+    .fx-card-ask{padding-top:5px}
+    .fx-card-ask b{font-size:18px}
+    .fx-stop-card{gap:4px}
+    .fx-compare .fx-row>strong{font-size:21px}
+    .fx-compass{width:28px;height:28px}
+}
+@media (max-width:374px) {
+    .fx-mode button{padding-inline:9px}
+    .fx-money input{font-size:22px}
+    .fx-card-input>label:first-child{letter-spacing:-.35px}
+}
+@media (max-width:335px) {
+    .fx-logo{display:none}
+    .fx-mode button{padding-inline:7px}
+    .fx-card-input>label:first-child{font-size:11.5px}
+    .fx-sheet-head strong{font-size:17px}
+    .fx-card-ask>span{font-size:11px}
+    .fx-discount-list .fx-promo{font-size:13px;padding-inline:7px}
+}
+
+</style>
 </head>
-
 <body>
-    <main class="container">
-        <section class="header">
-            <h1>Combustible</h1>
-            <p>Calcula el monto que debes pedir en la bomba para aprovechar al máximo los descuentos por litro.</p>
-        </section>
+<main id="fuel-mobile">
+    <div class="fuel-phone">
+        <div class="fx-screen"></div>
+        <div class="fx-overlay" hidden></div>
+        <span class="fx-announcement" role="status" aria-live="polite" aria-atomic="true"></span>
+    </div>
+    <noscript>Activa JavaScript para calcular tu carga de combustible.</noscript>
+</main>
+<script>
+(() => {
+'use strict';
+// Cálculo de la carga, el ahorro y el desvío de equilibrio.
+function onlyNumber(value) {
+    var clean = String(value).trim().replace(/^\$\s*/, "");
+    if (!/^(\d+|\d{1,3}(\.\d{3})+)$/.test(clean)) {
+        return 0;
+    }
+    var number = Number(clean.replace(/\./g, ""));
+    return Number.isSafeInteger(number) ? number : 0;
+}
 
-        <section class="grid" id="calculator">
-            <div class="inputs">
-                <div class="card">
-                    <h2>Monto disponible</h2>
-                    <div class="amounts" id="amountButtons"></div>
+function parseDistance(text) {
+    var value = text.trim().replace(",", ".");
+    if (!value) {
+        return null;
+    }
+    if (!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(value)) {
+        return NaN;
+    }
+    var km = Number(value);
+    return Number.isSafeInteger(Math.round(km * 1000)) ? km : NaN;
+}
 
-                    <div class="field-space">
-                        <label for="customAmount">Otro monto</label>
-                        <input id="customAmount" type="text" inputmode="numeric" placeholder="Ej. 32000" />
-                    </div>
-                </div>
+function calculateFuel(initialBudget, fuelPrice, useCopecPay, useJumbo, useScotia, useCaja, selectedCoupon) {
+    var discountCopec = useCopecPay ? 10 : 0;
+    var discountJumbo = useJumbo ? 100 : 0;
+    var discountScotia = useScotia ? 75 : 0;
+    var discountCaja = useCaja ? 15 : 0;
+    var discountCoupon = selectedCoupon || 0;
 
-                <div class="card">
-                    <div class="section-heading">
-                        <h2 id="priceTitle">Precio por litro</h2>
-                        <label class="option">
-                            <input id="compareStations" type="checkbox" role="switch" aria-controls="stationB tripInputs comparison" />
-                            Comparar estaciones
-                        </label>
-                    </div>
+    var totalDiscount = useCaja
+        ? discountCaja
+        : discountCopec + discountJumbo + discountScotia + discountCoupon;
 
-                    <div class="price-fields">
-                        <div>
-                            <label id="labelA" for="fuelPrice" hidden>Estación A</label>
-                            <div class="price-field">
-                                <input id="fuelPrice" type="text" inputmode="numeric" aria-labelledby="priceTitle" value="1507" />
-                            </div>
-                        </div>
-                        <div id="stationB" hidden>
-                            <label id="labelB" for="fuelPriceB">Estación B</label>
-                            <div class="price-field">
-                                <input id="fuelPriceB" type="text" inputmode="numeric" aria-labelledby="priceTitle labelB" placeholder="Ej. 1480" />
-                            </div>
-                        </div>
-                    </div>
+    var discountedPrice = fuelPrice - totalDiscount;
+    var iterations = [];
 
-                    <div class="trip-inputs" id="tripInputs" hidden>
-                        <div class="section-heading">
-                            <h3>Distancias opcionales</h3>
-                            <button type="button" id="clearDistances" aria-label="Borrar ambas distancias" hidden>Borrar</button>
-                        </div>
-                        <div class="price-fields">
-                            <div>
-                                <label for="distanceA">Distancia a A</label>
-                                <div class="distance-field">
-                                    <input id="distanceA" type="text" inputmode="decimal" placeholder="Ej. 2,5"
-                                           aria-label="Distancia a A en kilómetros" aria-describedby="distanceHelp distanceNotice" />
-                                </div>
-                            </div>
-                            <div>
-                                <label for="distanceB">Distancia a B</label>
-                                <div class="distance-field">
-                                    <input id="distanceB" type="text" inputmode="decimal" placeholder="Ej. 10,5"
-                                           aria-label="Distancia a B en kilómetros" aria-describedby="distanceHelp distanceNotice" />
-                                </div>
-                            </div>
-                        </div>
-                        <p id="distanceHelp">Usa los km desde el mismo punto de partida. Si cuentas el regreso, inclúyelo en ambas rutas.</p>
-                        <p id="distanceNotice" role="status" hidden></p>
-                    </div>
-                </div>
+    if (!Number.isSafeInteger(initialBudget) || !Number.isSafeInteger(fuelPrice) ||
+        initialBudget <= 0 || fuelPrice <= 0 || discountedPrice <= 0) {
+        return {
+            fuelPrice: fuelPrice,
+            totalDiscount: totalDiscount,
+            discountedPrice: discountedPrice,
+            iterations: [],
+            finalAskAmount: 0,
+            finalLiters: 0,
+            finalAmountToPay: 0,
+            finalDifference: 0,
+            extraAmountFromDiscount: 0
+        };
+    }
 
-                <div class="card" id="discountCard">
-                    <div class="section-heading">
-                        <h2>Descuentos</h2>
-                        <label class="option" id="sharedOption" hidden>
-                            <input type="checkbox" id="sharedDiscounts" aria-controls="discountStations" checked />
-                            Mismos descuentos para ambas
-                        </label>
-                    </div>
-                    <div class="station-options" id="discountStations" role="group" aria-label="Editar descuentos de" hidden>
-                        <button id="editA" type="button" aria-pressed="true">Estación A</button>
-                        <button id="editB" type="button" aria-pressed="false">Estación B</button>
-                    </div>
-                    <div>
-                        <button class="discount copec active" id="copecBtn" type="button">
-                            <span>CopecPay <small>$10 por litro. Compatible con cupones Copec. Excluye Scotiabank y Caja Los Andes.</small></span>
-                            <span id="copecMark">✓</span>
-                        </button>
+    var amountToMaximize = initialBudget;
+    var maxIterations = 100;
 
-                        <button class="discount jumbo active" id="jumboBtn" type="button">
-                            <span>Código Jumbo <small>$100 por litro. Excluye Scotiabank, Caja Los Andes y cupones Copec.</small></span>
-                            <span id="jumboMark">✓</span>
-                        </button>
+    for (var i = 1; i <= maxIterations; i++) {
+        var liters = amountToMaximize / fuelPrice;
+        var saving = liters * totalDiscount;
+        var amountToAsk = initialBudget + saving;
+        var difference = amountToAsk - amountToMaximize;
+        var realAmountToPay = amountToMaximize - saving;
 
-                        <button class="discount scotia" id="scotiaBtn" type="button">
-                            <span>Scotiabank crédito <small>$75 por litro. Compatible con un cupón Copec. Excluye CopecPay, Jumbo y Caja Los Andes.</small></span>
-                            <span id="scotiaMark"></span>
-                        </button>
-
-                        <button class="discount caja" id="cajaBtn" type="button">
-                            <span>Caja Los Andes <small>$15 por litro. Descuento único, no se suma a ningún otro descuento.</small></span>
-                            <span id="cajaMark"></span>
-                        </button>
-                    </div>
-
-                    <div class="coupon-title">
-                        <h2 style="margin:0;font-size:18px;">Cupón Copec</h2>
-                        <span>Solo uno a la vez</span>
-                    </div>
-
-                    <div class="coupons" id="couponButtons"></div>
-                    <div class="warning" id="couponWarning">Caja Los Andes es un descuento único, por lo que desactiva los cupones y los demás descuentos.</div>
-                </div>
-            </div>
-
-            <div class="outputs">
-                <div class="result comparison" id="comparison" hidden>
-                    <div role="status" aria-atomic="true">
-                        <h2 id="comparisonTitle"></h2>
-                        <p id="comparisonText"></p>
-                    </div>
-                    <div class="detour" id="detourPanel" hidden>
-                        <h3 id="detourTitle"></h3>
-                        <p id="priceBenefit" hidden></p>
-                        <div class="station-options" role="group" aria-label="Elige el tipo de recorrido">
-                            <button type="button" id="cityMode" aria-pressed="true">
-                                Ciudad
-                                <strong id="cityLimit"></strong>
-                                <small id="cityRate"></small>
-                                <span class="verdict" id="cityVerdict" hidden></span>
-                            </button>
-                            <button type="button" id="highwayMode" aria-pressed="false">
-                                Carretera
-                                <strong id="highwayLimit"></strong>
-                                <small id="highwayRate"></small>
-                                <span class="verdict" id="highwayVerdict" hidden></span>
-                            </button>
-                        </div>
-                        <p id="detourNote"></p>
-                    </div>
-                    <table id="comparisonTable" aria-label="Comparación de precios y beneficios" hidden>
-                        <thead>
-                            <tr>
-                                <th scope="col">Detalle</th>
-                                <th scope="col">Estación A</th>
-                                <th scope="col">Estación B</th>
-                            </tr>
-                        </thead>
-                        <tbody id="comparisonBody"></tbody>
-                    </table>
-                </div>
-
-                <div class="result" id="singleResult">
-                    <div class="badge" id="iterationBadge">0 iteraciones</div>
-                    <div class="label">Monto recomendado a pedir</div>
-                    <div class="main" id="finalAskAmount">$0</div>
-
-                    <div class="result-grid">
-                        <div class="metric">
-                            <span>Litros estimados</span>
-                            <strong id="finalLiters">0,000 L</strong>
-                        </div>
-
-                        <div class="metric">
-                            <span>Pago real estimado</span>
-                            <strong id="finalPay">$0</strong>
-                        </div>
-
-                        <div class="metric">
-                            <span>Monto adicional usado</span>
-                            <strong id="extraAmount">$0</strong>
-                        </div>
-
-                        <div class="metric">
-                            <span>Diferencia final</span>
-                            <strong id="finalDifference">$0</strong>
-                        </div>
-                    </div>
-
-                    <div class="summary">
-                        <strong>Resumen del cálculo</strong>
-                        <span id="summaryText"></span>
-                    </div>
-                </div>
-
-                <div class="card" id="calculationDetails">
-                    <div class="info">
-                        Las iteraciones muestran cómo se aprovecha el ahorro hasta que queda menos de $1. Los litros se calculan con el precio final y se redondean solo al mostrarlos.
-                    </div>
-
-                    <div class="actions">
-                        <button id="toggleIterations" type="button" aria-controls="iterationsWrap" aria-expanded="false">Ver iteraciones</button>
-                        <button id="resetBtn" type="button">Reiniciar</button>
-                    </div>
-
-                    <div class="iterations-wrap" id="iterationsWrap">
-                        <div class="station-options" id="iterationStations" role="group" aria-label="Ver iteraciones de" hidden>
-                            <button type="button" id="iterationsA" aria-pressed="true">Estación A</button>
-                            <button type="button" id="iterationsB" aria-pressed="false">Estación B</button>
-                        </div>
-                        <div class="iterations-list" id="iterationsBody"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <script>
-        var presetAmounts = [5000, 10000, 15000, 20000, 25000, 30000, 35000, 40000, 45000];
-        var couponOptions = [0, 15, 30, 40, 60, 100];
-        var kmPerLiter = { city: 10.5, highway: 14.5 };
-
-        var state = initialState();
-
-        function initialState() {
-            return {
-                amount: 30000,
-                customAmount: "",
-                comparing: false,
-                drivingMode: "city",
-                discountsA: {
-                    useCopecPay: true,
-                    useJumbo: true,
-                    useScotia: false,
-                    useCaja: false,
-                    selectedCoupon: 0
-                },
-                discountsB: null, // Mientras estén vinculadas, B usa los descuentos de A.
-                editStation: "A",
-                iterationStation: "A",
-                showIterations: false
-            };
+        if (realAmountToPay < 0) {
+            realAmountToPay = 0;
         }
 
-        function activeDiscounts() {
-            return state.comparing && state.editStation === "B" && state.discountsB
-                ? state.discountsB : state.discountsA;
+        iterations.push({
+            iteration: i,
+            amountToMaximize: amountToMaximize,
+            liters: liters,
+            saving: saving,
+            amountToAsk: amountToAsk,
+            difference: difference,
+            initialBudget: initialBudget,
+            realAmountToPay: realAmountToPay
+        });
+
+        if (difference >= 0 && difference < 1) {
+            break;
         }
 
-        function formatCLP(value) {
-            var number = Number.isFinite(value) ? value : 0;
-            return new Intl.NumberFormat("es-CL", {
-                style: "currency",
-                currency: "CLP",
-                maximumFractionDigits: 0
-            }).format(number);
+        amountToMaximize = amountToAsk;
+    }
+
+    // La última iteración puede quedar a una fracción de peso del presupuesto.
+    // Con el precio neto exacto, dos ofertas equivalentes dan los mismos litros.
+    var finalLiters = initialBudget / discountedPrice;
+    var finalSaving = finalLiters * totalDiscount;
+    var finalPayment = finalLiters * discountedPrice;
+
+    return {
+        fuelPrice: fuelPrice,
+        totalDiscount: totalDiscount,
+        discountedPrice: discountedPrice,
+        iterations: iterations,
+        finalAskAmount: initialBudget + finalSaving,
+        finalLiters: finalLiters,
+        finalAmountToPay: finalPayment,
+        finalDifference: Math.max(0, initialBudget - finalPayment),
+        extraAmountFromDiscount: finalSaving
+    };
+}
+
+function compareTrips(litersA, litersB, distances, rate) {
+    var gain = litersA - litersB;
+    var cheaper = gain > 0 ? "A" : gain < 0 ? "B" : "";
+    var result = {
+        cheaper: cheaper,
+        best: cheaper,
+        extraLiters: Math.abs(gain),
+        limitKm: Math.abs(gain) * rate
+    };
+    if (!distances) {
+        return result;
+    }
+
+    // El tramo común se cancela. Un saldo positivo favorece a A.
+    var extraKm = distances.a - distances.b;
+    var balanceKm = gain * rate - extraKm;
+    // Evita decidir por errores de coma flotante en el punto de equilibrio.
+    if (Math.abs(balanceKm) < 1e-9) {
+        balanceKm = 0;
+    }
+    result.best = balanceKm > 0 ? "A" : balanceKm < 0 ? "B" : "";
+    result.netKm = Math.abs(balanceKm);
+    result.netLiters = result.netKm / rate;
+    result.detourKm = cheaper === "B" ? -extraKm : extraKm;
+    result.routes = [
+        { distance: distances.a, used: distances.a / rate, net: litersA - distances.a / rate },
+        { distance: distances.b, used: distances.b / rate, net: litersB - distances.b / rate }
+    ];
+    return result;
+}
+
+// Al abrir por primera vez se usa la carga individual con los descuentos habituales.
+const initial = () => ({
+    compare: false, mode: 'city', city: '10,5', highway: '14,5',
+    amount: '30000', priceA: '1507', priceB: '', kmA: '', kmB: '',
+    A: { copec: true, jumbo: true, scotia: false, caja: false, coupon: 0 }, B: null
+});
+const coupons = [0, 15, 30, 40, 60, 100];
+const promos = { copec: ['CopecPay', 10], jumbo: ['Código Jumbo', 100],
+                 scotia: ['Scotiabank crédito', 75], caja: ['Caja Los Andes', 15] };
+const modes = { city: 'Ciudad', highway: 'Carretera' };
+const amountKeys = ['amount','priceA','priceB'];
+const numericKeys = [...amountKeys,'kmA','kmB','city','highway'];
+// Algunos navegadores omiten el separador de miles en los precios de cuatro cifras.
+const pesos = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const decimals = new Intl.NumberFormat('es-CL', {maximumFractionDigits:3});
+const litersFormat = new Intl.NumberFormat('es-CL', {minimumFractionDigits:3, maximumFractionDigits:3});
+const money = n => '$' + pesos(n);
+const km = n => (n > 0 && n < 0.001 ? 'menos de 0,001' : decimals.format(n)) + ' km';
+const liters = n => (n > 0 && n < 0.001 ? 'menos de 0,001' : litersFormat.format(n)) + ' L';
+const esc = value => String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+
+function validDiscount(d) {
+    return !!d && Object.keys(promos).every(k => typeof d[k] === 'boolean')
+        && coupons.includes(d.coupon)
+        && !(d.caja && (d.copec || d.jumbo || d.scotia || d.coupon))
+        && !(d.scotia && (d.copec || d.jumbo)) && !(d.jumbo && d.coupon);
+}
+function toggleDiscount(d, key) {
+    if (!(key in promos)) return;
+    d[key] = !d[key];
+    if (!d[key]) return;
+    if (key === 'caja') {
+        d.copec = d.jumbo = d.scotia = false;
+        d.coupon = 0;
+    } else {
+        d.caja = false;
+        if (key === 'scotia') d.copec = d.jumbo = false;
+        if (key === 'jumbo') d.coupon = 0;
+        if (key === 'copec' || key === 'jumbo') d.scotia = false;
+    }
+}
+function selectCoupon(d, value) {
+    if (d.caja || !coupons.includes(value)) return;
+    d.coupon = value;
+    if (value) d.jumbo = false;
+}
+function validField(key, value) {
+    if (typeof value !== 'string' || value.length > (amountKeys.includes(key) ? 12 : 10)) return false;
+    if (amountKeys.includes(key)) return !!onlyNumber(value);
+    const n = parseDistance(value);
+    return key in modes ? n > 0 && Number.isFinite(n) : n === null || Number.isFinite(n);
+}
+function restore(saved) {
+    const s = initial();
+    if (!saved || typeof saved !== 'object') return s;
+    if (Object.keys(modes).includes(saved.mode)) s.mode = saved.mode;
+    if (typeof saved.compare === 'boolean') s.compare = saved.compare;
+    for (const k of numericKeys) {
+        if (validField(k, saved[k]) || (k === 'priceB' && saved[k] === '')) s[k] = saved[k];
+    }
+    for (const key of ['A','B']) {
+        const d = saved[key];
+        if (validDiscount(d)) s[key] = {copec:d.copec, jumbo:d.jumbo, scotia:d.scotia, caja:d.caja, coupon:d.coupon};
+    }
+    return s;
+}
+
+function evaluateLoad(s) {
+    const budget = onlyNumber(s.amount);
+    function fuel(station) {
+        const d = s[station] || s.A;
+        return calculateFuel(budget, onlyNumber(s['price'+station]), d.copec, d.jumbo, d.scotia, d.caja, d.coupon);
+    }
+    const a = fuel('A'), b = fuel('B');
+    const da = parseDistance(s.kmA), db = parseDistance(s.kmB);
+    const both = s.compare && Number.isFinite(da) && Number.isFinite(db);
+    const route = both ? {a:da,b:db} : null;
+    function priceProblem(r, station) {
+        if (!r.fuelPrice) return 'Ingresa el precio de ' + station + '.';
+        if (r.discountedPrice <= 0) return 'El precio de ' + station + ' debe superar el descuento de ' + money(r.totalDiscount) + '/L.';
+        return '';
+    }
+    const error = !budget ? 'Ingresa un presupuesto mayor que cero.' :
+        priceProblem(a, 'A') || (s.compare && priceProblem(b, 'B')) ||
+        (s.compare && (Number.isNaN(da) || Number.isNaN(db)) ? 'Revisa las distancias.' : '');
+    const results = {};
+    if (s.compare && !error && validField('city',s.city) && validField('highway',s.highway)) {
+        for (const mode of Object.keys(modes)) {
+            results[mode] = compareTrips(a.finalLiters, b.finalLiters, route, parseDistance(s[mode]));
         }
+    }
+    const t = results[s.mode];
+    const best = t ? t.best : '';
+    const partial = s.compare && ((da === null) !== (db === null));
+    const heading = !s.compare ? 'Monto a pedir' : !t ? 'Comparar estaciones' :
+        !best ? 'Empate' : (both ? 'Conviene ' : 'Por precio gana ') + best;
+    const net = !t ? 0 : both ? t.netLiters : t.extraLiters;
+    const range = !t ? 0 : both ? t.netKm : t.limitKm;
+    const lead = !s.compare ? liters(a.finalLiters) + ' · Ahorras ' + money(a.extraAmountFromDiscount) :
+        !best ? (both ? 'Igual combustible neto' : 'Mismo precio final por litro') :
+        '+' + liters(net) + (both ? ' netos' : ' por precio') + ' · +' + km(range);
+    const note = !t ? '' : !t.cheaper ? (both ? (best ? 'Mismo precio, menor recorrido hacia ' + best + '.' : 'Mismo precio y misma distancia.') :
+            partial ? 'Falta una distancia para comparar el recorrido.' : 'Sin margen para un desvío extra.')
+        : !both ? (partial ? 'Falta una distancia. ' : '') + 'Desvío máximo hacia ' + t.cheaper + ' · ' + km(t.limitKm)
+        : t.detourKm > 0 ? 'Desvío hacia ' + t.cheaper + ' de ' + km(t.detourKm) + ' · Límite ' + km(t.limitKm)
+        : (t.detourKm === 0 ? 'Igual distancia' : t.cheaper + ' queda ' + km(-t.detourKm) + ' más cerca')
+          + ' · Límite ' + km(t.limitKm);
+    return {a,b,budget,both,partial,results,t,best,error,heading,lead,note,
+        stations:s.compare?['A','B']:['A']};
+}
 
-        function formatLiters(value) {
-            var number = Number.isFinite(value) ? value : 0;
-            return new Intl.NumberFormat("es-CL", {
-                minimumFractionDigits: 3,
-                maximumFractionDigits: 3
-            }).format(number);
+// Cada navegador guarda únicamente los datos de esta calculadora.
+const storageKey = 'combustible.ruta.v1';
+let available = true;
+let stored = initial();
+
+function loadData() {
+    let saved;
+    try {
+        saved = localStorage.getItem(storageKey);
+    } catch {
+        available = false;
+    }
+    if (saved) {
+        try { stored = restore(JSON.parse(saved)); }
+        catch { stored = initial(); }
+    }
+    return restore(stored);
+}
+
+function persist() {
+    const copy = restore(state);
+    // Durante la edición, un valor incompleto conserva el último dato válido.
+    for (const k of numericKeys) {
+        if (!validField(k, state[k]) && !(k === 'priceB' && state[k] === '')) copy[k] = stored[k];
+    }
+    stored = copy;
+    try {
+        localStorage.setItem(storageKey, JSON.stringify(copy));
+        available = true;
+    } catch { available = false; }
+}
+
+function forget() {
+    stored = initial();
+    try { localStorage.removeItem(storageKey); available = true; }
+    catch { available = false; }
+}
+
+function storageText() {
+    return available ? 'Tus datos se guardan automáticamente en este navegador. Puedes borrarlos al restablecer la calculadora.'
+        : 'El navegador no permite guardar datos. Los cambios duran mientras tengas abierta esta página.';
+}
+
+const root = document.getElementById('fuel-mobile');
+const screen = root.querySelector('.fx-screen');
+const overlay = root.querySelector('.fx-overlay');
+let state = loadData();
+let panel = '', activeStation = 'A', step = 0, originAction = '';
+const icon = (name, size=18) => `<i data-lucide="${name}" aria-hidden="true" style="width:${size}px;height:${size}px"></i>`;
+const button = (act,label,classes='',aria='',pressed=null) =>
+    `<button type="button" data-act="${act}" class="${classes}"${aria?' aria-label="'+aria+'"':''}${pressed===null?'':' aria-pressed="'+pressed+'"'}>${label}</button>`;
+const slot = (key, cls='', tag='div') => `<${tag} class="${cls}" data-slot="${key}"></${tag}>`;
+const control = (key,title) => button('panel:'+key, title+icon('chevron-right',16), 'fx-line');
+const sizeLabel = { amount:'Presupuesto en pesos',priceA:'Precio por litro en A',priceB:'Precio por litro en B',
+    kmA:'Kilómetros a A, opcional',kmB:'Kilómetros a B, opcional',city:'Rendimiento en ciudad',highway:'Rendimiento en carretera' };
+function shown(key) {
+    const val = state[key];
+    return amountKeys.includes(key) && onlyNumber(val) ? pesos(onlyNumber(val)) : val;
+}
+function field(key, cls='', id='field-'+key) {
+    const clp = amountKeys.includes(key);
+    const rate = key in modes;
+    return `<label class="fx-field ${cls}">${clp?'<span>$</span>':''}<input type="text" autocomplete="off"
+        id="${id}" aria-label="${sizeLabel[key]}" inputmode="${clp?'numeric':'decimal'}" data-field="${key}"
+        value="${esc(shown(key))}" placeholder="—" maxlength="${clp?'12':'10'}" enterkeyhint="done">
+        ${clp?'':`<span>${rate?'km/L':'km'}</span>`}</label>`;
+}
+function topbar() {
+    return `<header class="fx-head">
+        <h1 class="fx-brand"><span class="fx-logo">${icon('fuel',20)}</span>Combustible</h1>
+        <div class="fx-head-actions">
+            ${button('compare','Comparar <span class="fx-switch"></span>','fx-toggle','Comparar estaciones',state.compare)}
+            ${button('panel:settings',icon('sliders-horizontal',20),'fx-icon','Ajustes')}
+        </div>
+    </header>`;
+}
+function picker() {
+    return `<div class="fx-mode" role="group" aria-label="Tipo de recorrido">${Object.keys(modes).map(key=>
+        button('mode:'+key,modes[key],'',modes[key],state.mode===key)).join('')}</div>`;
+}
+function budgetRow() {
+    return `<div class="fx-row fx-budget">
+        <div><label class="fx-muted" for="field-amount">Presupuesto ${icon('pencil-line',13)}</label>${field('amount','fx-money')}</div>
+        ${state.compare ? picker() : button('panel:amounts',icon('wallet')+' Montos','fx-soft')}
+    </div>`;
+}
+function actions() {
+    return `<div class="fx-actions">
+        ${button('panel:discount',icon('ticket-percent',19)+slot('promos','','span')+icon('chevron-right',15),'fx-promos','Configurar descuentos y cupón')}
+        ${button('panel:detail',icon('receipt-text',17)+' Detalle','fx-detail','Detalle del cálculo')}
+    </div>`;
+}
+function route(sides) {
+    return `${budgetRow()}
+        ${slot('roadResult','fx-land ' + (state.compare ? 'fx-compare' : 'fx-single'),'section')}
+        <div class="fx-columns ${state.compare?'':'fx-one'}">${sides.map(k=>`
+            <div class="fx-stop-card" data-station="${k}">
+                ${slot('badge'+k,'fx-card-head')}
+                <div class="fx-card-input"><label for="field-price${k}">Precio por litro</label>${field('price'+k)}</div>
+                ${state.compare?`<div class="fx-card-input"><label for="field-km${k}">Distancia (opcional)</label>${field('km'+k)}</div>`:''}
+                ${slot('ask'+k,'fx-card-ask')}
+            </div>`).join('')}
+        </div>
+        ${actions()}`;
+}
+function compose() {
+    return topbar() + route(state.compare ? ['A','B'] : ['A']) +
+        '<div class="fx-save-warning" role="status" hidden></div>';
+}
+function routeGraph(m) {
+    const t = m.t;
+    if (!t.cheaper) return `<div class="fx-note">${m.note}</div>`;
+    if (t.routes && t.detourKm <= 0) {
+        const advantage = t.detourKm === 0 ? 'Misma distancia' : t.cheaper+' queda '+km(-t.detourKm)+' más cerca';
+        return `<div class="fx-note">${icon('route',17)} ${advantage} · Sin desvío extra</div>
+            <div class="fx-row fx-track-label">Límite hacia ${t.cheaper} · ${km(t.limitKm)}</div>`;
+    }
+    const delta = t.routes ? Math.max(0,t.detourKm) : 0;
+    const max = Math.max(delta,t.limitKm,0.001);
+    const threshold = t.limitKm / max * 100;
+    const distance = delta / max * 100;
+    const over = delta > t.limitKm + 1e-9;
+    const labels = !t.routes ? 'Desvío máximo hacia '+t.cheaper : 'Desvío hacia '+t.cheaper;
+    const note = !t.routes ? (m.partial?'Falta una distancia':'Sin distancias') :
+        !t.best ? 'En el límite' : (over?'Exceso ':'Margen ') + km(t.netKm);
+    return `<div class="fx-gauge">
+        <div class="fx-row"><span>${labels}</span><b>${km(!t.routes?t.limitKm:Math.abs(t.detourKm))}</b></div>
+        <div class="fx-track" aria-hidden="true">
+            <span class="fx-track-run" style="width:${t.routes?distance:threshold}%"></span>
+            ${over?`<span class="fx-track-over" style="left:${threshold}%"></span>`:''}
+            <span class="fx-track-cap" style="left:${threshold}%"></span>
+            ${t.routes?`<span class="fx-track-pin" style="left:${distance}%"></span>`:''}
+        </div>
+        <div class="fx-row fx-track-label"><span>${t.routes?'Límite '+km(t.limitKm):'0 km'}</span><span class="${over?'fx-over':''}">${note}</span></div>
+    </div>`;
+}
+
+function parts(m) {
+    const p = {};
+    const single = !state.compare;
+    const validRates = validField('city',state.city) && validField('highway',state.highway);
+    const problem = !validRates ? 'Usa valores mayores que cero. Si dejas un valor inválido, se mantendrá el anterior.' : m.error;
+    const savings = m.a.totalDiscount ? '−'+money(m.a.totalDiscount)+'/L' : 'Sin aplicar';
+    p.promos = 'Descuentos <b>' + (!single && state.B ? 'A / B' : savings) + '</b>';
+    for (const k of m.stations) {
+        const r = k === 'A' ? m.a : m.b;
+        const win = m.best === k;
+        const ask = r.iterations.length ? money(r.finalAskAmount) : '—';
+        const unit = r.discountedPrice > 0 ? money(r.discountedPrice)+'/L' : '—';
+        p['badge'+k] = `<span>Estación</span><span class="fx-marker ${win?'fx-best':''}">${win?icon('circle-check',17):''}${k}</span>`;
+        p['ask'+k] = single
+            ? `<span>Precio final por litro</span><b>${unit}</b>`
+            : `<span>Pide en ${k}<small>${unit}</small></span><b>${ask}</b>`;
+    }
+    if (problem) {
+        const hint = !single && !state.priceB && m.a.iterations.length && validRates
+            ? '<p>Para incluir el desvío, ingresa ambas distancias desde el mismo punto.</p>' : '';
+        p.roadResult = `<div class="fx-invalid">${icon('circle-help',22)}<div>${problem}${hint}</div></div>`;
+    } else {
+        p.roadResult = `<div class="fx-row"><strong>${m.heading}</strong>
+            <span class="fx-compass">${icon('navigation',20)}</span></div>
+            ${single ? `<b class="fx-price">${money(m.a.finalAskAmount)}</b>` : ''}
+            <div class="fx-lead">${m.lead}</div>
+            ${single ? `<div class="fx-note">Pagas ${money(m.a.finalAmountToPay)}${m.a.totalDiscount ? " con los descuentos" : ""}</div>` : routeGraph(m)}`;
+    }
+    p.editSummary = problem || (single ? 'Pide ' + money(m.a.finalAskAmount) : m.heading + ' · ' + m.note);
+    return p;
+}
+
+// Edición de preferencias y desglose, solo cuando se solicitan.
+function discountSheet() {
+    const split = state.compare && !!state.B, d = split ? state[activeStation] : state.A;
+    const top = state.compare ? button('link', 'Mismos descuentos para ambas<span class="fx-switch"></span>','fx-toggle fx-wide','',!split) : '';
+    const select = split?`<div class="fx-mode">${['A','B'].map(k=>button('active:'+k,'Estación '+k,'','',activeStation===k)).join('')}</div>`:'';
+    return top + select + `<div class="fx-discount-list">${Object.entries(promos).map(([key,[label,price]])=>
+        button('promo:'+key,`<span class="fx-tick">${d[key]?icon('check',15):''}</span>${label}<b>−${money(price)}/L</b>`,'fx-promo','',d[key])).join('')}</div>
+        <div class="fx-row"><strong>Cupón Copec</strong><span class="fx-muted">Solo uno</span></div>
+        ${d.caja?'<p>Caja Los Andes excluye otros descuentos.</p>':
+            `<div class="fx-picks">${coupons.map(n=>button('coupon:'+n,n?money(n)+'/L':'Sin cupón','','',n===d.coupon)).join('')}</div>`}
+        <p class="fx-muted">Las promociones incompatibles se desactivan al elegir otra.${split?' Si vuelves a vincular las estaciones, ambas usarán los descuentos de A.':''}</p>`;
+}
+function tripSummary(m) {
+    const t = m.t;
+    if (!t.cheaper) return m.note;
+    const gap = money(Math.abs(m.a.discountedPrice - m.b.discountedPrice));
+    const saving = `En ${t.cheaper} pagas ${gap} menos por litro y cargas ${liters(t.extraLiters)} más. `;
+    if (!m.both) return saving + 'Para descontar el consumo del trayecto, ingresa ambas distancias desde el mismo punto.';
+    if (t.detourKm === 0) return saving + 'Ambas rutas miden lo mismo.';
+    if (t.detourKm < 0) return saving + `Además, esa ruta es ${km(-t.detourKm)} más corta.`;
+    const result = !t.best ? 'agota justo el ahorro' : t.best === t.cheaper ? 'consume parte del ahorro' : 'supera el ahorro';
+    return saving + `El desvío de ${km(t.detourKm)} ${result} en ${modes[state.mode].toLowerCase()}.`;
+}
+function detailSheet(m) {
+    if (m.error) return `<p role="alert">${m.error}</p>`;
+    const t = m.t;
+    const row = (key,values) => `<tr><th scope="row">${key}</th>${values.map(v=>`<td>${v}</td>`).join('')}</tr>`;
+    const info = (key,fn) => row(key,m.stations.map((k,i)=>fn(i?m.b:m.a,i)));
+    return `<table class="fx-table"><thead><tr><th>Por estación</th>${m.stations.map(k=>`<th scope="col">${k}</th>`).join('')}</tr></thead>
+        <tbody>${info('Por litro',r=>money(r.fuelPrice))}
+        ${info('Descuento/L',r=>money(r.totalDiscount))}
+        ${info('Precio final/L',r=>money(r.discountedPrice))}
+        ${info('Monto a pedir',r=>money(r.finalAskAmount))}
+        ${info('Pago',r=>money(r.finalAmountToPay))}
+        ${info('Ahorro',r=>money(r.extraAmountFromDiscount))}
+        ${info('Carga',r=>liters(r.finalLiters))}
+        ${m.both?info('Distancia',(_,i)=>km(t.routes[i].distance))+info('Consumo',(_,i)=>liters(t.routes[i].used))+
+            info('Litros netos',(_,i)=>liters(t.routes[i].net)):''}</tbody></table>
+        ${t?`<div class="fx-limit-box">${Object.entries(m.results).map(([k,r])=>
+            `<div><span>${modes[k]} · ${esc(state[k])} km/L</span><b>${r.best?'Conviene '+r.best:'Empate'}</b><small>Límite ${km(r.limitKm)}</small></div>`).join('')}</div>
+            <p class="fx-muted">${tripSummary(m)}</p>`:''}
+        ${control('steps','Ver iteraciones')}`;
+}
+function stepsSheet(m) {
+    if (m.error) return `<p>${m.error}</p>`;
+    const entries = (activeStation==='B'?m.b:m.a).iterations;
+    step = Math.max(0,Math.min(step,entries.length-1));
+    const i = entries[step];
+    const items = [['Monto inicial',money(i.initialBudget)],['Monto a maximizar',money(i.amountToMaximize)],['Litros',liters(i.liters)],
+        ['Ahorro',money(i.saving)],['Monto a pedir',money(i.amountToAsk)],['Pago estimado',money(i.realAmountToPay)],['Diferencia',money(Math.abs(i.difference))]];
+    return `${state.compare?`<div class="fx-mode">${['A','B'].map(k=>button('active:'+k,'Estación '+k,'','',activeStation===k)).join('')}</div>`:''}
+    <div class="fx-row">${button('prev',icon('chevron-left'),'fx-icon','Anterior')}<b>Paso ${step+1} de ${entries.length}</b>${button('next',icon('chevron-right'),'fx-icon','Siguiente')}</div>
+    <table class="fx-table"><tbody>${items.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>
+    <p class="fx-muted">El resultado final usa el precio rebajado sin redondear. Las iteraciones muestran cómo se aprovecha el ahorro.</p>`;
+}
+function sheetContent(m) {
+    const pages = {
+        settings: () => ['Ajustes', control('discount','Descuentos y cupones')+
+            control('rates','Rendimiento del auto')+control('amounts','Montos rápidos')+
+            control('detail','Detalle e iteraciones')+
+            button('clearKm','Borrar distancias'+icon('eraser'),'fx-line')+
+            button('panel:reset','Restablecer datos'+icon('rotate-ccw'),'fx-line fx-danger')+
+            `<p class="fx-muted">${storageText()}</p>`],
+        amounts: () => ['Presupuesto', field('amount','','preset-amount')+`<div class="fx-picks">${[5000,10000,15000,20000,25000,30000,35000,40000,45000]
+             .map(n=>button('amount:'+n,money(n),'','',onlyNumber(state.amount)===n)).join('')}</div>`],
+        discount: () => ['Descuentos',discountSheet()],
+        rates: () => ['Rendimiento',`<div class="fx-pair">${Object.keys(modes).map(k=>`<div><p>${modes[k]}</p>${field(k)}</div>`).join('')}</div>
+            <p class="fx-muted">Indica cuántos kilómetros recorres por litro. Usamos el mismo rendimiento para ambas estaciones.</p>${slot('editSummary','fx-sheet-total')}`],
+        detail: () => ['Detalle de la carga',detailSheet(m)],
+        steps: () => ['Iteraciones',stepsSheet(m)],
+        reset: () => ['Restablecer datos',`<p>Se borrarán los precios, distancias, descuentos y demás ajustes guardados en este navegador. La calculadora volverá a sus valores iniciales.</p>${button('reset','Restablecer','fx-reset')}`]
+    };
+    const [title,html] = pages[panel]();
+    return `<div class="fx-pane" role="dialog" aria-modal="true" aria-label="${title}">
+        <div class="fx-row fx-sheet-head"><strong>${title}</strong>${button('close',icon('x',20),'fx-icon','Cerrar')}</div>
+        <div class="fx-sheet-body">${html}</div>
+        ${button('close',panel==='reset'?'Cancelar':'Listo','fx-close')}
+    </div>`;
+}
+/* Icons from Lucide
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+*/
+const iconSet = {
+  "chevron-right": "<path d=\"m9 18 6-6-6-6\"/>",
+  "fuel": "<path d=\"M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5\"/><path d=\"M14 21V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16\"/><path d=\"M2 21h13\"/><path d=\"M3 9h11\"/>",
+  "sliders-horizontal": "<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>",
+  "pencil-line": "<path d=\"M13 21h8\"/><path d=\"m15 5 4 4\"/><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/>",
+  "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>",
+  "ticket-percent": "<path d=\"M2 9a3 3 0 1 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 1 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"/><path d=\"M9 9h.01\"/><path d=\"m15 9-6 6\"/><path d=\"M15 15h.01\"/>",
+  "receipt-text": "<path d=\"M13 16H8\"/><path d=\"M14 8H8\"/><path d=\"M16 12H8\"/><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>",
+  "route": "<circle cx=\"6\" cy=\"19\" r=\"3\"/><path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\"/><circle cx=\"18\" cy=\"5\" r=\"3\"/>",
+  "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>",
+  "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>",
+  "navigation": "<polygon points=\"3 11 22 2 13 21 11 13 3 11\"/>",
+  "check": "<path d=\"M20 6 9 17l-5-5\"/>",
+  "chevron-left": "<path d=\"m15 18-6-6 6-6\"/>",
+  "eraser": "<path d=\"M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21\"/><path d=\"m5.082 11.09 8.828 8.828\"/>",
+  "rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>",
+  "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>"
+};
+function hydrateIcons() {
+    for (const tag of root.querySelectorAll('i[data-lucide]')) {
+        const id = tag.dataset.lucide;
+        const width = parseInt(tag.style.width,10)||18;
+        tag.outerHTML = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" data-lucide="'+id+'" width="'+width+'" height="'+width+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+iconSet[id]+'</svg>';
+    }
+}
+
+// Actualiza los resultados sin reemplazar el campo que tiene el teclado abierto.
+function refresh(m = evaluateLoad(state)) {
+    const out = parts(m);
+    for (const node of root.querySelectorAll('[data-slot]')) {
+        node.innerHTML = out[node.dataset.slot] || '';
+    }
+    for (const card of screen.querySelectorAll('[data-station]')) {
+        card.classList.toggle('fx-selected',card.dataset.station === m.best);
+    }
+    for (const field of root.querySelectorAll('[data-field]')) {
+        const key = field.dataset.field;
+        if (field !== document.activeElement) field.value = shown(key);
+        const price = key === 'priceA' ? m.a : key === 'priceB' ? m.b : null;
+        const invalid = !validField(key,state[key]) || (price && price.discountedPrice <= 0);
+        field.setAttribute('aria-invalid',String(!!invalid && (key !== 'priceB' || !!state.priceB)));
+    }
+    for (const b of overlay.querySelectorAll('[data-act^="amount:"]')) {
+        b.setAttribute('aria-pressed',String(onlyNumber(state.amount) === Number(b.dataset.act.split(':')[1])));
+    }
+    const issue = screen.querySelector('.fx-save-warning');
+    issue.hidden = available;
+    issue.textContent = available ? '' : storageText();
+    const announcement = root.querySelector('.fx-announcement');
+    const ask = m.best === 'B' ? m.b : m.a;
+    const amount = state.compare && !m.best ? '' : 'Pide ' + money(ask.finalAskAmount);
+    announcement.textContent = panel ? '' : m.error || [m.heading,amount,m.lead,m.note].filter(Boolean).join('. ');
+    hydrateIcons();
+}
+
+function redraw() {
+    const m = evaluateLoad(state);
+    const scroll = overlay.querySelector('.fx-sheet-body')?.scrollTop || 0;
+    screen.innerHTML = compose();
+    screen.inert = !!panel;
+    overlay.hidden = !panel;
+    overlay.innerHTML = panel ? sheetContent(m) : '';
+    document.documentElement.classList.toggle('sheet-open',!!panel);
+    refresh(m);
+    if (panel && scroll) overlay.querySelector('.fx-sheet-body').scrollTop = scroll;
+}
+function setFocus(key) {
+    const target = [...(panel ? overlay : screen).querySelectorAll('[data-act]')].find(el=>el.dataset.act===key);
+    if (target) target.focus({preventScroll:true});
+}
+function dismiss() {
+    if (panel === 'rates') {
+        for (const key of Object.keys(modes)) {
+            if (!validField(key,state[key])) state[key] = stored[key];
         }
-
-        function kilometers(value) {
-            if (value > 0 && value < 0.001) {
-                return "menos de 0,001 km";
-            }
-            return value.toLocaleString("es-CL", { maximumFractionDigits: 3 }) + " km";
+    }
+    panel = '';
+    redraw();
+    setFocus(originAction);
+}
+function act(id) {
+    const [verb, value] = id.split(':');
+    if (verb === 'close') { dismiss(); return; }
+    if (verb === 'panel') {
+        if (!panel) originAction = id;
+        step = 0;
+        panel = value;
+        activeStation = 'A';
+    } else if (verb === 'active') {
+        activeStation = value;
+        step = 0;
+    } else if (verb === 'prev' || verb === 'next') {
+        step += verb === 'prev' ? -1 : 1;
+    } else if (verb === 'reset') {
+        state = initial();
+        forget();
+        dismiss();
+        return;
+    } else {
+        if (verb === 'compare') state.compare = !state.compare;
+        if (verb === 'mode') state.mode = value;
+        if (verb === 'link') {
+            state.B = state.B ? null : {...state.A};
+            activeStation = state.B ? 'B' : 'A';
         }
-
-        function litersWithUnit(value) {
-            return formatLiters(value) + " L";
+        if (verb === 'promo') toggleDiscount(state[activeStation] || state.A,value);
+        if (verb === 'coupon') selectCoupon(state[activeStation] || state.A,Number(value));
+        if (verb === 'amount') state.amount = value;
+        if (verb === 'clearKm') state.kmA = state.kmB = '';
+        persist();
+        if (verb === 'amount' || verb === 'clearKm') { dismiss(); return; }
+    }
+    redraw();
+    if (verb === 'panel') {
+        overlay.querySelector('.fx-sheet-body').scrollTop = 0;
+        setFocus('close');
+    } else setFocus(id);
+}
+root.addEventListener('input', e=>{
+    const key = e.target.dataset.field;
+    if (!numericKeys.includes(key)) return;
+    state[key] = e.target.value.trim();
+    persist();
+    refresh();
+});
+root.addEventListener('focusin', e=>{
+    if (!e.target.matches('input[data-field]')) return;
+    const key = e.target.dataset.field;
+    if (amountKeys.includes(key) && onlyNumber(state[key])) e.target.value = String(onlyNumber(state[key]));
+    e.target.select();
+});
+root.addEventListener('focusout', e=>{
+    const key = e.target.dataset.field;
+    if (!numericKeys.includes(key)) return;
+    if (validField(key,state[key]) && amountKeys.includes(key)) state[key] = String(onlyNumber(state[key]));
+    e.target.value = shown(key);
+});
+root.addEventListener('click', e=>{
+    if (e.target.classList.contains('fx-overlay')) { dismiss(); return; }
+    const btn = e.target.closest('[data-act]');
+    if (btn && (!panel || btn.closest('.fx-pane'))) act(btn.dataset.act);
+});
+root.addEventListener('keydown', e=>{
+    if (e.key === 'Enter' && e.target.matches('input[data-field]')) {
+        e.preventDefault();
+        e.target.blur();
+    }
+    if (panel && e.key === 'Escape') { e.preventDefault(); dismiss(); }
+    if (panel && e.key === 'Tab') {
+        const focusable = overlay.querySelectorAll('button, input');
+        const first = focusable[0], last = focusable[focusable.length-1];
+        if (e.shiftKey ? e.target === first : e.target === last) {
+            e.preventDefault();
+            (e.shiftKey ? last : first).focus();
         }
-
-        function literDifference(value) {
-            return value > 0 && value < 0.001 ? "menos de 0,001 L" : litersWithUnit(value);
-        }
-
-        function parseDistance(text) {
-            var value = text.trim().replace(",", ".");
-            if (!value) {
-                return null;
-            }
-            if (!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(value)) {
-                return NaN;
-            }
-            var km = Number(value);
-            return Number.isSafeInteger(Math.round(km * 1000)) ? km : NaN;
-        }
-
-        function readDistances() {
-            var inputA = document.getElementById("distanceA");
-            var inputB = document.getElementById("distanceB");
-            var a = parseDistance(inputA.value);
-            var b = parseDistance(inputB.value);
-            var notice = document.getElementById("distanceNotice");
-            var hint = "";
-            inputA.setAttribute("aria-invalid", Number.isNaN(a));
-            inputB.setAttribute("aria-invalid", Number.isNaN(b));
-            document.getElementById("clearDistances").hidden = a === null && b === null;
-            if (Number.isNaN(a) || Number.isNaN(b)) {
-                hint = "Usa distancias de 0 km o más, por ejemplo 2,5. Por ahora se compara solo el precio.";
-            } else if ((a === null) !== (b === null)) {
-                hint = "Falta la distancia a " + (a === null ? "A" : "B") +
-                    ". Por ahora se compara solo el precio.";
-            }
-            notice.hidden = !hint;
-            notice.textContent = hint;
-            return Number.isFinite(a) && Number.isFinite(b) ? { a: a, b: b } : null;
-        }
-
-        function compareTrips(litersA, litersB, distances, rate) {
-            var gain = litersA - litersB;
-            var cheaper = gain > 0 ? "A" : gain < 0 ? "B" : "";
-            var result = {
-                cheaper: cheaper,
-                best: cheaper,
-                extraLiters: Math.abs(gain),
-                limitKm: Math.abs(gain) * rate
-            };
-            if (!distances) {
-                return result;
-            }
-
-            // El tramo común se cancela. Un saldo positivo favorece a A.
-            var extraKm = distances.a - distances.b;
-            var balanceKm = gain * rate - extraKm;
-            // Evita decidir por errores de coma flotante en el punto de equilibrio.
-            if (Math.abs(balanceKm) < 1e-9) {
-                balanceKm = 0;
-            }
-            result.best = balanceKm > 0 ? "A" : balanceKm < 0 ? "B" : "";
-            result.netKm = Math.abs(balanceKm);
-            result.netLiters = result.netKm / rate;
-            result.detourKm = cheaper === "B" ? -extraKm : extraKm;
-            result.routes = [
-                { distance: distances.a, used: distances.a / rate, net: litersA - distances.a / rate },
-                { distance: distances.b, used: distances.b / rate, net: litersB - distances.b / rate }
-            ];
-            return result;
-        }
-
-        function onlyNumber(value) {
-            var clean = String(value).trim().replace(/^\$\s*/, "");
-            if (!/^(\d+|\d{1,3}(\.\d{3})+)$/.test(clean)) {
-                return 0;
-            }
-            var number = Number(clean.replace(/\./g, ""));
-            return Number.isSafeInteger(number) ? number : 0;
-        }
-
-        function calculateFuel(initialBudget, fuelPrice, useCopecPay, useJumbo, useScotia, useCaja, selectedCoupon) {
-            var discountCopec = useCopecPay ? 10 : 0;
-            var discountJumbo = useJumbo ? 100 : 0;
-            var discountScotia = useScotia ? 75 : 0;
-            var discountCaja = useCaja ? 15 : 0;
-            var discountCoupon = selectedCoupon || 0;
-
-            var totalDiscount = useCaja
-                ? discountCaja
-                : discountCopec + discountJumbo + discountScotia + discountCoupon;
-
-            var discountedPrice = fuelPrice - totalDiscount;
-            var iterations = [];
-
-            if (!Number.isSafeInteger(initialBudget) || !Number.isSafeInteger(fuelPrice) ||
-                initialBudget <= 0 || fuelPrice <= 0 || discountedPrice <= 0) {
-                return {
-                    fuelPrice: fuelPrice,
-                    totalDiscount: totalDiscount,
-                    discountedPrice: discountedPrice,
-                    iterations: [],
-                    finalAskAmount: 0,
-                    finalLiters: 0,
-                    finalAmountToPay: 0,
-                    finalDifference: 0,
-                    extraAmountFromDiscount: 0
-                };
-            }
-
-            var amountToMaximize = initialBudget;
-            var maxIterations = 100;
-
-            for (var i = 1; i <= maxIterations; i++) {
-                var liters = amountToMaximize / fuelPrice;
-                var saving = liters * totalDiscount;
-                var amountToAsk = initialBudget + saving;
-                var difference = amountToAsk - amountToMaximize;
-                var realAmountToPay = amountToMaximize - saving;
-
-                if (realAmountToPay < 0) {
-                    realAmountToPay = 0;
-                }
-
-                iterations.push({
-                    iteration: i,
-                    amountToMaximize: amountToMaximize,
-                    liters: liters,
-                    saving: saving,
-                    amountToAsk: amountToAsk,
-                    difference: difference,
-                    initialBudget: initialBudget,
-                    realAmountToPay: realAmountToPay
-                });
-
-                if (difference >= 0 && difference < 1) {
-                    break;
-                }
-
-                amountToMaximize = amountToAsk;
-            }
-
-            // La última iteración puede quedar a una fracción de peso del presupuesto.
-            // Con el precio neto exacto, dos ofertas equivalentes dan los mismos litros.
-            var finalLiters = initialBudget / discountedPrice;
-            var finalSaving = finalLiters * totalDiscount;
-            var finalPayment = finalLiters * discountedPrice;
-
-            return {
-                fuelPrice: fuelPrice,
-                totalDiscount: totalDiscount,
-                discountedPrice: discountedPrice,
-                iterations: iterations,
-                finalAskAmount: initialBudget + finalSaving,
-                finalLiters: finalLiters,
-                finalAmountToPay: finalPayment,
-                finalDifference: Math.max(0, initialBudget - finalPayment),
-                extraAmountFromDiscount: finalSaving
-            };
-        }
-
-        function calculateStation(budget, priceId, discounts) {
-            var input = document.getElementById(priceId);
-            var result = calculateFuel(budget, onlyNumber(input.value), discounts.useCopecPay,
-                discounts.useJumbo, discounts.useScotia, discounts.useCaja, discounts.selectedCoupon);
-            input.setAttribute("aria-invalid", input.value !== "" && result.discountedPrice <= 0);
-            return result;
-        }
-
-        function createAmountButtons() {
-            var container = document.getElementById("amountButtons");
-
-            presetAmounts.forEach(function (value) {
-                var btn = document.createElement("button");
-                btn.type = "button";
-                btn.textContent = formatCLP(value).replace("CLP", "").trim();
-
-                btn.addEventListener("click", function () {
-                    state.amount = value;
-                    state.customAmount = "";
-                    document.getElementById("customAmount").value = "";
-                    render();
-                });
-
-                container.appendChild(btn);
-            });
-        }
-
-        function createCouponButtons() {
-            var container = document.getElementById("couponButtons");
-
-            couponOptions.forEach(function (value) {
-                var btn = document.createElement("button");
-                btn.type = "button";
-                btn.className = "coupon-btn";
-                btn.textContent = value === 0 ? "Sin cupón" : "$" + value + "/L";
-
-                btn.addEventListener("click", function () {
-                    var discounts = activeDiscounts();
-                    if (discounts.useCaja && value !== 0) {
-                        return;
-                    }
-
-                    discounts.selectedCoupon = value;
-
-                    if (value > 0) {
-                        discounts.useJumbo = false;
-                    }
-
-                    render();
-                });
-
-                container.appendChild(btn);
-            });
-        }
-
-        function setPressed(button, active) {
-            button.classList.toggle("active", active);
-            button.setAttribute("aria-pressed", active);
-        }
-
-        function updateButtons() {
-            var discounts = activeDiscounts();
-            var amounts = document.getElementById("amountButtons").children;
-            var coupons = document.getElementById("couponButtons").children;
-            presetAmounts.forEach(function (value, index) {
-                setPressed(amounts[index], !state.customAmount && state.amount === value);
-            });
-            couponOptions.forEach(function (value, index) {
-                setPressed(coupons[index], discounts.selectedCoupon === value);
-                coupons[index].disabled = discounts.useCaja && value !== 0;
-            });
-
-            updateDiscountButton("copecBtn", "copecMark", discounts.useCopecPay);
-            updateDiscountButton("jumboBtn", "jumboMark", discounts.useJumbo);
-            updateDiscountButton("scotiaBtn", "scotiaMark", discounts.useScotia);
-            updateDiscountButton("cajaBtn", "cajaMark", discounts.useCaja);
-
-            document.getElementById("couponWarning").style.display = discounts.useCaja ? "block" : "none";
-        }
-
-        function updateDiscountButton(buttonId, markId, active) {
-            setPressed(document.getElementById(buttonId), active);
-            document.getElementById(markId).textContent = active ? "✓" : "";
-        }
-
-        function createIterationItem(label, value, full) {
-            var item = document.createElement("div");
-            item.className = full ? "iteration-item full" : "iteration-item";
-
-            var labelEl = document.createElement("span");
-            labelEl.textContent = label;
-
-            var valueEl = document.createElement("strong");
-            valueEl.textContent = value;
-
-            item.appendChild(labelEl);
-            item.appendChild(valueEl);
-
-            return item;
-        }
-
-        function renderIterations(iterations) {
-            var container = document.getElementById("iterationsBody");
-            container.innerHTML = "";
-
-            iterations.forEach(function (row) {
-                var card = document.createElement("div");
-                card.className = "iteration-card";
-
-                var header = document.createElement("div");
-                header.className = "iteration-card-header";
-
-                var title = document.createElement("div");
-                title.className = "iteration-title";
-                title.textContent = "Iteración " + row.iteration;
-
-                var pill = document.createElement("div");
-                pill.className = "iteration-pill";
-                pill.textContent = "Dif. " + formatCLP(Math.max(0, Math.round(row.difference)));
-
-                header.appendChild(title);
-                header.appendChild(pill);
-
-                var body = document.createElement("div");
-                body.className = "iteration-body";
-
-                body.appendChild(createIterationItem("Monto a maximizar", formatCLP(Math.round(row.amountToMaximize))));
-                body.appendChild(createIterationItem("Litros", formatLiters(row.liters) + " L"));
-                body.appendChild(createIterationItem("Ahorro", formatCLP(Math.round(row.saving))));
-                body.appendChild(createIterationItem("Monto a pedir", formatCLP(Math.round(row.amountToAsk))));
-                body.appendChild(createIterationItem("Monto real", formatCLP(Math.round(row.initialBudget))));
-                body.appendChild(createIterationItem("Monto a pagar", formatCLP(Math.round(row.realAmountToPay))));
-                body.appendChild(createIterationItem("Diferencia", formatCLP(Math.max(0, Math.round(row.difference))), true));
-
-                card.appendChild(header);
-                card.appendChild(body);
-                container.appendChild(card);
-            });
-        }
-
-        function inputProblem(budget, a, b) {
-            if (!budget) {
-                return "Ingresa un monto disponible mayor que cero.";
-            }
-            function priceProblem(result, station) {
-                if (!result.fuelPrice) {
-                    return "Ingresa un precio por litro válido" + station + ".";
-                }
-                if (result.discountedPrice <= 0) {
-                    return "El precio" + station + " debe superar el descuento de " +
-                        formatCLP(result.totalDiscount) + " por litro.";
-                }
-                return "";
-            }
-            return priceProblem(a, b ? " en la estación A" : "") ||
-                (b ? priceProblem(b, " en la estación B") : "");
-        }
-
-        function renderSingleResult(effectiveAmount, result, problem) {
-            var discounts = state.discountsA;
-            document.getElementById("iterationBadge").textContent =
-                result.iterations.length + (result.iterations.length === 1 ? " iteración" : " iteraciones");
-
-            document.getElementById("finalAskAmount").textContent = formatCLP(Math.round(result.finalAskAmount));
-            document.getElementById("finalLiters").textContent = formatLiters(result.finalLiters) + " L";
-            document.getElementById("finalPay").textContent = formatCLP(Math.round(result.finalAmountToPay));
-            document.getElementById("extraAmount").textContent = formatCLP(Math.round(result.extraAmountFromDiscount));
-            document.getElementById("finalDifference").textContent = formatCLP(Math.max(0, Math.floor(result.finalDifference)));
-
-            var couponText = discounts.selectedCoupon > 0 && !discounts.useCaja
-                ? " Incluye cupón Copec de " + formatCLP(discounts.selectedCoupon) + " por litro."
-                : "";
-
-            var cajaText = discounts.useCaja
-                ? " Se aplicó Caja Los Andes como descuento único."
-                : "";
-
-            document.getElementById("summaryText").textContent = problem ||
-                "Con " + formatCLP(effectiveAmount) +
-                " disponibles y un descuento total de " + formatCLP(result.totalDiscount) +
-                " por litro, el precio rebajado usado como referencia es " +
-                formatCLP(result.discountedPrice) + " por litro." + couponText + cajaText;
-        }
-
-        function detourExplanation(trip) {
-            if (!trip.cheaper) {
-                return "El litro cuesta lo mismo en ambas estaciones. Solo hay ventaja si una ruta es más corta.";
-            }
-            var other = trip.cheaper === "A" ? "B" : "A";
-            if (!trip.routes) {
-                return "El ahorro se agota al recorrer esos kilómetros extra respecto de la ruta a " + other + ".";
-            }
-            if (trip.detourKm === 0) {
-                return "Ambas rutas tienen la misma distancia. Conservas todo el ahorro.";
-            }
-            if (trip.detourKm < 0) {
-                return "Además, ir a " + trip.cheaper + " acorta el recorrido en " +
-                    kilometers(-trip.detourKm) + ".";
-            }
-            var text = "Ir a " + trip.cheaper + " suma " + kilometers(trip.detourKm) +
-                " respecto de " + other + ". ";
-            if (!trip.best) {
-                return text + "El desvío consume justo el ahorro.";
-            }
-            return text + (trip.best === trip.cheaper
-                ? "El ahorro cubre el desvío." : "El desvío consume más de lo que ahorras.");
-        }
-
-        function renderDetour(trips, priceGap) {
-            var trip = trips[state.drivingMode];
-            document.getElementById("detourTitle").textContent = trip.cheaper
-                ? "Desvío máximo hacia " + trip.cheaper : "Desvío máximo por ahorro";
-            var benefit = document.getElementById("priceBenefit");
-            benefit.hidden = !trip.routes || !trip.cheaper;
-            benefit.textContent = benefit.hidden ? "" : "En " + trip.cheaper + " pagas " +
-                formatCLP(priceGap) + " menos por litro y cargas " + literDifference(trip.extraLiters) + " más.";
-
-            Object.keys(trips).forEach(function (mode) {
-                var option = trips[mode];
-                setPressed(document.getElementById(mode + "Mode"), mode === state.drivingMode);
-                document.getElementById(mode + "Limit").textContent = kilometers(option.limitKm);
-                document.getElementById(mode + "Rate").textContent = kmPerLiter[mode].toLocaleString("es-CL") + " km/L";
-                var verdict = document.getElementById(mode + "Verdict");
-                verdict.hidden = !option.routes;
-                verdict.textContent = option.best ? "Conviene " + option.best : "Empate";
-            });
-            document.getElementById("detourNote").textContent = detourExplanation(trip);
-        }
-
-        function renderComparison(budget, a, b, problem) {
-            var title = document.getElementById("comparisonTitle");
-            var message = document.getElementById("comparisonText");
-            var table = document.getElementById("comparisonTable");
-            var body = document.getElementById("comparisonBody");
-            var distances = readDistances();
-            body.innerHTML = "";
-            table.hidden = !!problem;
-            table.dataset.best = "";
-            document.getElementById("detourPanel").hidden = !!problem;
-            if (problem) {
-                title.textContent = "Comparar estaciones";
-                message.textContent = problem;
-                return;
-            }
-
-            var priceGap = Math.abs(a.discountedPrice - b.discountedPrice);
-            var trips = {};
-            Object.keys(kmPerLiter).forEach(function (mode) {
-                trips[mode] = compareTrips(a.finalLiters, b.finalLiters, distances, kmPerLiter[mode]);
-            });
-            var trip = trips[state.drivingMode];
-            var modeLabel = state.drivingMode === "city" ? "en ciudad" : "en carretera";
-            table.dataset.best = trip.best;
-            if (trip.routes) {
-                title.textContent = trip.best ? "Conviene la estación " + trip.best + " " + modeLabel
-                    : "Empate " + modeLabel;
-                message.textContent = trip.best
-                    ? "Después del recorrido, " + trip.best + " te deja " + literDifference(trip.netLiters) +
-                        " más que " + (trip.best === "A" ? "B" : "A") + " (" + kilometers(trip.netKm) + " de autonomía)."
-                    : "Tras descontar el consumo de cada recorrido, ambas opciones dan los mismos litros netos.";
-            } else if (priceGap === 0) {
-                title.textContent = "Ambas estaciones rinden igual";
-                message.textContent = "Con " + formatCLP(budget) + " cargas " +
-                    litersWithUnit(a.finalLiters) + " en cualquiera de las dos.";
-            } else {
-                title.textContent = "Por precio conviene la estación " + trip.best;
-                message.textContent = "Pagas " + formatCLP(priceGap) + " menos por litro y con " +
-                    formatCLP(budget) + " cargas " + literDifference(trip.extraLiters) + " más.";
-            }
-            renderDetour(trips, priceGap);
-
-            function addRow(label, key, highlight, format, results) {
-                var row = document.createElement("tr");
-                if (highlight) {
-                    row.className = "key-row";
-                }
-                var header = document.createElement("th");
-                header.scope = "row";
-                header.textContent = label;
-                row.appendChild(header);
-                (results || [a, b]).forEach(function (result) {
-                    var cell = document.createElement("td");
-                    cell.textContent = (format || formatCLP)(result[key]);
-                    row.appendChild(cell);
-                });
-                body.appendChild(row);
-            }
-            addRow("Precio en bomba por litro", "fuelPrice");
-            addRow("Descuento por litro", "totalDiscount");
-            addRow("Precio final por litro", "discountedPrice", true);
-            addRow("Litros estimados", "finalLiters", true, litersWithUnit);
-            addRow("Ahorro en la bomba", "extraAmountFromDiscount");
-            addRow("Monto a pedir", "finalAskAmount", true);
-            addRow("Pago estimado", "finalAmountToPay");
-            if (trip.routes) {
-                addRow("Distancia", "distance", false, kilometers, trip.routes);
-                addRow("Consumo del trayecto", "used", false, litersWithUnit, trip.routes);
-                addRow("Litros netos", "net", true, litersWithUnit, trip.routes);
-            }
-        }
-
-        function selectStation(prefix, station) {
-            ["A", "B"].forEach(function (key) {
-                setPressed(document.getElementById(prefix + key), key === station);
-            });
-        }
-
-        function render() {
-            var budget = state.customAmount ? onlyNumber(state.customAmount) : state.amount;
-            var a = calculateStation(budget, "fuelPrice", state.discountsA);
-            var b = state.comparing
-                ? calculateStation(budget, "fuelPriceB", state.discountsB || state.discountsA) : null;
-            var problem = inputProblem(budget, a, b);
-
-            document.getElementById("calculator").classList.toggle("comparing", state.comparing);
-            document.getElementById("compareStations").checked = state.comparing;
-            document.getElementById("labelA").hidden = !state.comparing;
-            document.getElementById("fuelPrice").setAttribute("aria-labelledby",
-                state.comparing ? "priceTitle labelA" : "priceTitle");
-            document.getElementById("stationB").hidden = !state.comparing;
-            document.getElementById("tripInputs").hidden = !state.comparing;
-            document.getElementById("sharedOption").hidden = !state.comparing;
-            document.getElementById("sharedDiscounts").checked = !state.discountsB;
-            document.getElementById("discountStations").hidden = !state.comparing || !state.discountsB;
-            document.getElementById("singleResult").hidden = state.comparing;
-            document.getElementById("comparison").hidden = !state.comparing;
-            document.getElementById("customAmount").setAttribute("aria-invalid", !budget);
-            selectStation("edit", state.editStation);
-            updateButtons();
-
-            if (state.comparing) {
-                renderComparison(budget, a, b, problem);
-            } else {
-                renderSingleResult(budget, a, problem);
-            }
-
-            var show = state.showIterations && !problem;
-            var toggle = document.getElementById("toggleIterations");
-            toggle.disabled = !!problem;
-            toggle.setAttribute("aria-expanded", show);
-            toggle.textContent = show ? "Ocultar iteraciones" : "Ver iteraciones";
-            document.getElementById("iterationsWrap").style.display = show ? "block" : "none";
-            document.getElementById("iterationStations").hidden = !state.comparing;
-            if (show) {
-                selectStation("iterations", state.iterationStation);
-                renderIterations(b && state.iterationStation === "B" ? b.iterations : a.iterations);
-            }
-        }
-
-        function bindEvents() {
-            document.getElementById("customAmount").addEventListener("input", function (event) {
-                state.customAmount = event.target.value;
-                render();
-            });
-
-            ["fuelPrice", "fuelPriceB", "distanceA", "distanceB"].forEach(function (id) {
-                document.getElementById(id).addEventListener("input", render);
-            });
-
-            Object.keys(kmPerLiter).forEach(function (mode) {
-                document.getElementById(mode + "Mode").addEventListener("click", function () {
-                    state.drivingMode = mode;
-                    render();
-                });
-            });
-
-            document.getElementById("clearDistances").addEventListener("click", function () {
-                clearDistances();
-                render();
-            });
-
-            document.getElementById("compareStations").addEventListener("change", function (event) {
-                state.comparing = event.target.checked;
-                state.editStation = "A";
-                state.iterationStation = "A";
-                render();
-            });
-
-            document.getElementById("sharedDiscounts").addEventListener("change", function (event) {
-                state.discountsB = event.target.checked ? null : Object.assign({}, state.discountsA);
-                state.editStation = state.discountsB ? "B" : "A";
-                render();
-            });
-
-            ["A", "B"].forEach(function (station) {
-                document.getElementById("edit" + station).addEventListener("click", function () {
-                    state.editStation = station;
-                    render();
-                });
-                document.getElementById("iterations" + station).addEventListener("click", function () {
-                    state.iterationStation = station;
-                    render();
-                });
-            });
-
-            document.getElementById("copecBtn").addEventListener("click", function () {
-                var discounts = activeDiscounts();
-                discounts.useCopecPay = !discounts.useCopecPay;
-
-                if (discounts.useCopecPay) {
-                    discounts.useCaja = false;
-                    discounts.useScotia = false;
-                }
-
-                render();
-            });
-
-            document.getElementById("jumboBtn").addEventListener("click", function () {
-                var discounts = activeDiscounts();
-                discounts.useJumbo = !discounts.useJumbo;
-
-                if (discounts.useJumbo) {
-                    discounts.useScotia = false;
-                    discounts.useCaja = false;
-                    discounts.selectedCoupon = 0;
-                }
-
-                render();
-            });
-
-            document.getElementById("scotiaBtn").addEventListener("click", function () {
-                var discounts = activeDiscounts();
-                discounts.useScotia = !discounts.useScotia;
-
-                if (discounts.useScotia) {
-                    discounts.useCopecPay = false;
-                    discounts.useJumbo = false;
-                    discounts.useCaja = false;
-                }
-
-                render();
-            });
-
-            document.getElementById("cajaBtn").addEventListener("click", function () {
-                var discounts = activeDiscounts();
-                discounts.useCaja = !discounts.useCaja;
-
-                if (discounts.useCaja) {
-                    discounts.useCopecPay = false;
-                    discounts.useJumbo = false;
-                    discounts.useScotia = false;
-                    discounts.selectedCoupon = 0;
-                }
-
-                render();
-            });
-
-            document.getElementById("toggleIterations").addEventListener("click", function () {
-                state.showIterations = !state.showIterations;
-                render();
-            });
-
-            document.getElementById("resetBtn").addEventListener("click", function () {
-                state = initialState();
-                document.getElementById("customAmount").value = "";
-                document.getElementById("fuelPrice").value = document.getElementById("fuelPrice").defaultValue;
-                document.getElementById("fuelPriceB").value = "";
-                clearDistances();
-
-                render();
-            });
-        }
-
-        function clearDistances() {
-            document.getElementById("distanceA").value = "";
-            document.getElementById("distanceB").value = "";
-        }
-
-        createAmountButtons();
-        createCouponButtons();
-        bindEvents();
-        render();
-    </script>
+    }
+});
+redraw();
+})();
+</script>
 </body>
 </html>
