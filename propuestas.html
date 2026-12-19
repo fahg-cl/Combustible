@@ -1,0 +1,1100 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Combustible · Diseños móviles</title>
+<link rel="icon" href="iconobencina.png">
+<style>
+/* La pantalla útil se adapta al ancho disponible. */
+#fuel-mobile .fuel-phone {
+    --paper: light-dark(#f1f5fb,#101723);
+    --face: light-dark(#fff,#192333);
+    --ink: light-dark(#101d36,#f1f6ff);
+    --faint: light-dark(#51647e,#b4c3d8);
+    --stroke: light-dark(#d7e0eb,#334459);
+    --entry: light-dark(#f5f8fc,#111b2c);
+    --select: light-dark(#2054ce,#a0bfff);
+    --selected-ink: light-dark(#fff,#10203b);
+    --weak: light-dark(#e5edff,#243857);
+    --mint: light-dark(#08745c,#73e4be);
+    --pastel: light-dark(#dbf5ec,#103e36);
+    --redink: light-dark(#aa3216,#ffac95);
+    --gap: 12px;
+    --pad: 15px;
+    --corners: 19px;
+    --line: 44px;
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 396px;
+    font: 500 14px/1.24 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.12px;
+    border-radius: 29px;
+    box-shadow: 0 0 0 1px var(--stroke),0 13px 30px -13px rgba(16,29,54,.26);
+}
+#fuel-mobile .fuel-phone[data-view="quick"] {
+    --paper: light-dark(#f2f3ef,#101513);
+    --face: light-dark(#fff,#1d2320);
+    --ink: light-dark(#151b17,#f6f8f4);
+    --faint: light-dark(#525f55,#c1c8c0);
+    --stroke: light-dark(#d7ddd5,#343b35);
+    --entry: light-dark(#f5f7f2,#141915);
+    --select: light-dark(#242f21,#c1f86a);
+    --selected-ink: light-dark(#efffda,#172111);
+    --weak: light-dark(#dff3c4,#263821);
+    --mint: light-dark(#356415,#c1f86a);
+    --pastel: light-dark(#def5bc,#253b19);
+    --corners: 15px;
+}
+#fuel-mobile .fuel-phone[data-view="trip"] {
+    --paper: light-dark(#f7f4ed,#171c1b);
+    --face: light-dark(#fffefa,#242d29);
+    --ink: light-dark(#143b36,#eff8f3);
+    --faint: light-dark(#526c63,#b9cfc6);
+    --stroke: light-dark(#deded3,#41514a);
+    --entry: light-dark(#f6f5ee,#161e1a);
+    --select: light-dark(#15594b,#a6e4c8);
+    --selected-ink: light-dark(#fff,#0b3329);
+    --weak: light-dark(#e0ede6,#28443c);
+    --mint: light-dark(#046047,#8de6c3);
+    --pastel: light-dark(#e1f4e7,#214637);
+}
+#fuel-mobile .fuel-phone, #fuel-mobile .fuel-phone * {box-sizing:border-box}
+#fuel-mobile [hidden]{display:none!important}
+#fuel-mobile .fuel-phone :where(h1,h2,h3,p,header,section,table,button,input,label){font:inherit;color:inherit;margin:0;letter-spacing:inherit}
+#fuel-mobile .fuel-phone :is(b,strong){font-weight:700}
+#fuel-mobile .fuel-phone button {
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    padding:0 10px;min-width:0;min-height:var(--line);border:0;
+    background:none;border-radius:12px;touch-action:manipulation;
+    text-align:center;font-weight:650;line-height:1.17;
+}
+#fuel-mobile .fuel-phone button:active{filter:brightness(.93)}
+#fuel-mobile .fuel-phone :is(i,svg){display:inline-block;flex:none;vertical-align:middle}
+#fuel-mobile .fx-screen{display:flex;flex-direction:column;gap:var(--gap);padding:12px var(--pad) 16px}
+#fuel-mobile .fx-row, #fuel-mobile .fx-head, #fuel-mobile .fx-brand, #fuel-mobile .fx-head-actions,
+#fuel-mobile .fx-flag, #fuel-mobile .fx-note, #fuel-mobile .fx-lead, #fuel-mobile .fx-card-head{
+    display:flex;align-items:center;gap:7px
+}
+#fuel-mobile .fx-head, #fuel-mobile .fx-row{justify-content:space-between}
+#fuel-mobile .fx-head{min-height:44px}
+#fuel-mobile .fx-brand{font-size:19px;font-weight:750;letter-spacing:-.75px;gap:9px}
+#fuel-mobile .fx-logo,#fuel-mobile .fx-compass{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--select);color:var(--selected-ink)}
+#fuel-mobile .fx-head-actions{gap:3px}
+#fuel-mobile .fuel-phone .fx-toggle{font-size:13px;padding:0 6px;font-weight:600}
+#fuel-mobile .fx-switch{display:flex;align-items:center;width:36px;height:22px;border-radius:22px;padding:3px;background:var(--faint);flex:none}
+#fuel-mobile .fx-switch::before{content:"";width:16px;height:16px;border-radius:50%;background:white;box-shadow:0 1px 3px #0002}
+#fuel-mobile [aria-pressed=true] .fx-switch{justify-content:flex-end;background:var(--select)}
+#fuel-mobile [aria-pressed=true] .fx-switch::before{background:var(--selected-ink)}
+#fuel-mobile .fuel-phone .fx-icon{width:44px;flex:none;padding:0;background:var(--face);border:1px solid var(--stroke);border-radius:14px}
+#fuel-mobile .fx-money, #fuel-mobile .fx-row > div{min-width:0}
+#fuel-mobile .fx-budget{gap:8px;min-height:58px}
+#fuel-mobile .fx-budget>div:first-child{flex:1}
+#fuel-mobile .fx-budget .fx-muted{padding-left:3px}
+#fuel-mobile .fuel-phone .fx-muted{color:var(--faint);font-size:13px}
+#fuel-mobile .fx-mode{display:flex;padding:3px;border:1px solid var(--stroke);border-radius:15px;background:var(--face)}
+#fuel-mobile .fx-mode button{font-size:13px;padding:0 12px;flex:auto}
+#fuel-mobile .fx-mode [aria-pressed=true], #fuel-mobile .fx-presets [aria-pressed=true],
+#fuel-mobile .fx-picks [aria-pressed=true]{background:var(--select);color:var(--selected-ink)}
+#fuel-mobile .fuel-phone .fx-field{
+    display:flex;align-items:center;gap:2px;min-height:var(--line);min-width:0;padding:0 9px;border-radius:11px;
+    border:1px solid var(--stroke);background:var(--entry);font-size:14px;font-weight:620;color:var(--faint)
+}
+#fuel-mobile .fx-field input{
+    appearance:none;display:block;flex:1 1 0;min-width:0;width:100%;padding:0 1px;min-height:42px;
+    border:none;background:transparent;text-align:center;
+    font-size:17px;font-weight:700;letter-spacing:-.45px;color:var(--ink);border-radius:6px
+}
+#fuel-mobile .fx-field:focus-within{border-color:var(--select)}
+#fuel-mobile .fx-field:has([aria-invalid=true]){border-color:var(--redink)}
+#fuel-mobile .fx-field input::placeholder{font-size:14px;color:var(--faint);font-weight:500}
+#fuel-mobile .fuel-phone .fx-money{background:transparent;border:0;color:var(--ink);font-size:24px;font-weight:730;padding:0 2px;gap:0}
+#fuel-mobile .fx-money input{font-size:26px;letter-spacing:-1px;text-align:left;min-height:44px}
+#fuel-mobile .fx-matrix,#fuel-mobile .fx-stops,#fuel-mobile .fx-stop-card{
+    background:var(--face);border-radius:var(--corners);border:1px solid var(--stroke);padding:9px 12px
+}
+#fuel-mobile .fx-matrix{display:grid;gap:6px}
+#fuel-mobile .fx-gridrow{display:grid;grid-template-columns:minmax(0,.88fr) repeat(2,minmax(0,1fr));align-items:center;gap:8px;min-height:24px}
+#fuel-mobile .fx-solo .fx-gridrow{grid-template-columns:1fr 1.5fr}
+#fuel-mobile .fx-first{min-height:30px}
+#fuel-mobile .fx-label{font-size:13px;color:var(--faint)}
+#fuel-mobile .fx-value{text-align:center;font-size:14px;font-weight:650}
+#fuel-mobile .fx-value b{font-weight:730}
+#fuel-mobile .fx-badgebox{display:flex;justify-content:center}
+#fuel-mobile .fx-marker{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:26px;font-weight:750;border-radius:9px;background:var(--entry);gap:5px;padding:0 9px;color:var(--faint)}
+#fuel-mobile .fx-best{color:var(--mint);background:var(--pastel)}
+#fuel-mobile .fx-good{color:var(--mint)}
+#fuel-mobile .fx-rule{border-top:1px solid var(--stroke);margin-top:3px;padding-top:8px}
+#fuel-mobile .fx-last{padding-bottom:2px}
+#fuel-mobile .fx-bill,#fuel-mobile .fx-fast,#fuel-mobile .fx-land{
+    padding:17px;position:relative;overflow:hidden;isolation:isolate;border-radius:var(--corners);
+    font-weight:550;font-size:14px;overflow-wrap:anywhere;
+}
+#fuel-mobile .fx-bill{background:linear-gradient(116deg,#1238a5 0%,#1f56dc 70%,#3c6aea);color:#fff}
+#fuel-mobile .fx-bill::after{
+    position:absolute;content:"";z-index:-1;pointer-events:none;inset:-25% -38% -10% 47%;opacity:.25;
+    background:repeating-radial-gradient(ellipse at 83% 60%,transparent 0 10px,rgba(255,255,255,.5) 10.5px 11.5px,transparent 12px 17px);
+    transform:rotate(-30deg) skewY(-12deg)
+}
+#fuel-mobile .fx-bill .fx-flag{color:#dcfff3;font-weight:650}
+#fuel-mobile .fx-price{display:block;line-height:1.03;letter-spacing:-2.2px;margin:6px 0 7px;font-size:clamp(32px,11.5cqw,46px);font-weight:760}
+#fuel-mobile .fx-lead{font-weight:650}
+#fuel-mobile .fx-note{margin-top:10px;padding-top:10px;border-top:1px solid #ffffff40;font-size:13px;line-height:1.3}
+#fuel-mobile .fx-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px}
+#fuel-mobile .fx-actions button,#fuel-mobile .fx-soft,#fuel-mobile .fx-presets button,#fuel-mobile .fx-picks button{
+    border:1px solid var(--stroke);min-height:46px;background:var(--face);font-size:13px
+}
+#fuel-mobile .fx-actions .fx-promos{justify-content:space-between;gap:3px}
+#fuel-mobile .fx-promos [data-slot]{display:flex;align-items:center;gap:6px;flex:1;justify-content:space-between;flex-wrap:wrap}
+#fuel-mobile .fx-promos b{color:var(--select)}
+#fuel-mobile .fx-promos [data-lucide]{color:var(--select)}
+#fuel-mobile .fx-invalid{display:flex;align-items:center;gap:10px;min-height:72px;font-weight:650}
+/* Segunda propuesta. Monto de carga y botones de presupuesto al alcance del pulgar. */
+#fuel-mobile .fx-fast{
+    background:radial-gradient(ellipse at 100% -30%,#46543c,transparent 67%),#171e1a;
+    color:#fbfff9;padding:21px 19px 23px;min-height:177px;display:grid;align-content:center;gap:5px;
+}
+#fuel-mobile .fx-fast .fx-flag{color:#dcff9f}
+#fuel-mobile .fx-fast .fx-price{
+    color:#d5ff85;font-size:clamp(40px,14.5cqw,60px);letter-spacing:-3.3px;
+}
+#fuel-mobile .fx-fast-count{font-size:15px;letter-spacing:.25px;font-weight:720}
+#fuel-mobile .fx-fast .fx-lead{font-size:14px}
+#fuel-mobile .fx-fast .fx-lead svg{color:#d5ff85}
+#fuel-mobile .fx-ribs{
+    position:absolute;bottom:0;right:10px;left:10px;height:10px;opacity:.8;
+    background:repeating-linear-gradient(115deg,#d5ff85 0 2px,transparent 2px 8px);
+    mask-image:linear-gradient(to right,#000 0%,#0007 50%,#0002 100%)
+}
+#fuel-mobile .fx-quick-cash{padding:0 1px}
+#fuel-mobile .fx-quick-cash .fx-money{width:128px;justify-content:flex-end}
+#fuel-mobile .fx-quick-cash .fx-money input{font-size:23px;text-align:left}
+#fuel-mobile .fx-quick-cash .fx-money span{margin-left:26px}
+#fuel-mobile .fx-presets{margin-top:3px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.78fr);gap:6px}
+#fuel-mobile .fx-presets button{padding:0 3px;gap:3px;font-size:14px}
+#fuel-mobile .fx-stops{padding:2px 11px}
+#fuel-mobile .fx-stops .fx-stop-button{width:100%;border-radius:0;padding:8px 0;min-height:60px;text-align:left}
+#fuel-mobile .fx-stop-button+.fx-stop-button{border-top:1px solid var(--stroke)}
+#fuel-mobile .fx-stop{display:flex;width:100%;align-items:center;gap:11px}
+#fuel-mobile .fx-stop-letter{font-size:16px;display:grid;place-items:center;height:37px;width:37px;border-radius:11px;background:var(--entry);font-weight:800}
+#fuel-mobile .fx-stop-letter.fx-best{background:var(--select);color:var(--selected-ink)}
+#fuel-mobile .fx-stop-data,#fuel-mobile .fx-stop-total{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+#fuel-mobile .fx-stop-total{margin-left:auto;text-align:right}
+#fuel-mobile .fx-stop b{font-size:15px}
+#fuel-mobile .fx-stop small, #fuel-mobile .fx-limit small{font-weight:500;color:var(--faint);font-size:13px}
+#fuel-mobile .fx-stop svg{color:var(--faint)}
+#fuel-mobile .fx-road-mode{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#fuel-mobile .fx-limit{display:grid;text-align:right;gap:2px}
+#fuel-mobile .fx-limit b{font-size:17px}
+#fuel-mobile .fx-land{background:linear-gradient(125deg,#0d413a,#155c4b);color:#fffdf5}
+#fuel-mobile .fx-land strong{font-size:25px;line-height:1.08;letter-spacing:-.9px}
+#fuel-mobile .fx-compass{background:#ffffff1b;color:#ffcc8e;border-radius:50%}
+#fuel-mobile .fx-land .fx-lead{margin:3px 0 0;font-size:15px;color:#caf9dd}
+#fuel-mobile .fx-gauge{margin-top:16px;font-size:13px}
+#fuel-mobile .fx-gauge b{font-size:15px}
+#fuel-mobile .fx-track{position:relative;height:7px;border-radius:9px;background:#ffffff3d;margin:12px 6px 10px}
+#fuel-mobile .fx-track>span{position:absolute;top:0;bottom:0;border-radius:8px}
+#fuel-mobile .fx-track-run{left:0;background:#86e3ba}
+#fuel-mobile .fx-track-over{right:0;background:#ffac71}
+#fuel-mobile .fx-track-cap{width:2px;background:white;height:17px;transform:translate(-50%,-5px)}
+#fuel-mobile .fx-track-pin{background:white;width:13px;height:13px;transform:translate(-50%,-3px);box-shadow:0 1px 4px #03251e66}
+#fuel-mobile .fx-track-label{color:#eaf6f1;font-size:12px}
+#fuel-mobile .fx-over{color:#ffd2ac;font-weight:700}
+#fuel-mobile .fx-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#fuel-mobile .fx-one{grid-template-columns:minmax(0,1fr)}
+#fuel-mobile .fx-stop-card{padding:12px;display:grid;gap:8px}
+#fuel-mobile .fx-stop-card.fx-selected{box-shadow:inset 0 0 0 1px var(--select);border-color:var(--select)}
+#fuel-mobile .fx-card-head::before{content:"Estación";font-weight:650}
+#fuel-mobile .fx-card-head{justify-content:space-between}
+#fuel-mobile .fx-card-input>span,#fuel-mobile .fx-card-ask>span{display:block;color:var(--faint);font-size:12px;margin-bottom:4px}
+#fuel-mobile .fx-card-ask{border-top:1px solid var(--stroke);padding-top:9px}
+#fuel-mobile .fx-card-ask b{font-size:22px;letter-spacing:-.8px}
+#fuel-mobile .fx-selected .fx-card-ask b{color:var(--mint)}
+#fuel-mobile .fx-save-warning{font-size:13px;color:var(--redink)}
+#fuel-mobile .fx-announcement{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+
+/* Preferencias y detalle fuera de la pantalla principal. */
+#fuel-mobile .fx-overlay{position:absolute;inset:0;z-index:3;background:rgba(4,18,29,.46);display:flex;align-items:flex-end;border-radius:inherit}
+#fuel-mobile .fx-pane{
+    width:100%;background:var(--face);color:var(--ink);border-radius:24px;
+    padding:13px 16px 16px;box-shadow:0 -12px 35px #0001;display:flex;flex-direction:column;gap:12px
+}
+#fuel-mobile .fx-sheet-head strong{font-size:19px;letter-spacing:-.5px}
+#fuel-mobile .fx-sheet-body{display:grid;gap:9px;line-height:1.38;min-width:0}
+#fuel-mobile .fx-sheet-body .fx-line{border-radius:0;border-bottom:1px solid var(--stroke);justify-content:space-between;padding:0 3px 5px}
+#fuel-mobile .fx-sheet-body .fx-danger{color:var(--redink)}
+#fuel-mobile .fx-pane .fx-close,#fuel-mobile .fx-pane .fx-reset{background:var(--select);color:var(--selected-ink);min-height:46px}
+#fuel-mobile .fx-pane .fx-reset{background:var(--entry);color:var(--redink)}
+#fuel-mobile .fx-pane .fx-wide{justify-content:space-between}
+#fuel-mobile .fx-discount-list{display:grid;gap:4px}
+#fuel-mobile .fx-discount-list .fx-promo{justify-content:flex-start;font-size:14px;border:1px solid var(--stroke)}
+#fuel-mobile .fx-promo b{margin-left:auto}
+#fuel-mobile .fx-discount-list [aria-pressed=true]{background:var(--weak);color:var(--select);border-color:transparent}
+#fuel-mobile .fx-tick{width:20px;height:20px;display:grid;place-items:center;border:1px solid var(--stroke);border-radius:6px}
+#fuel-mobile [aria-pressed=true] .fx-tick{background:var(--select);color:var(--selected-ink);border-color:var(--select)}
+#fuel-mobile .fx-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#fuel-mobile .fx-picks button{padding-inline:2px}
+#fuel-mobile .fx-pair,#fuel-mobile .fx-limit-box{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#fuel-mobile .fx-pair p{margin-bottom:6px;font-size:13px}
+#fuel-mobile .fx-sheet-total,#fuel-mobile .fx-limit-box>div{background:var(--weak);color:var(--select);padding:12px;border-radius:11px;font-weight:700}
+#fuel-mobile .fx-limit-box>div{display:grid;gap:4px;padding:10px}
+#fuel-mobile .fx-limit-box :is(span,small){font-size:12px;font-weight:550}
+#fuel-mobile .fuel-phone .fx-table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.2}
+#fuel-mobile .fx-table :is(th,td){padding:6px 2px;text-align:right;border-bottom:1px solid var(--stroke);overflow-wrap:anywhere}
+#fuel-mobile .fx-table th:first-child{text-align:left}
+#fuel-mobile .fx-table tbody th{color:var(--faint);font-weight:500}
+#fuel-mobile .fx-table td{font-weight:650}
+@container (max-width: 359px){
+    #fuel-mobile .fx-screen{--pad:11px;--gap:10px}
+    #fuel-mobile .fx-brand{font-size:17px;gap:6px}
+    #fuel-mobile .fx-logo{width:30px;height:30px}
+    #fuel-mobile .fuel-phone .fx-toggle{padding-inline:2px;gap:5px;font-size:12px}
+    #fuel-mobile .fx-mode button{padding:0 8px}
+    #fuel-mobile .fx-matrix{padding:8px}
+    #fuel-mobile .fx-gridrow{gap:5px;grid-template-columns:minmax(0,.84fr) repeat(2,minmax(0,1fr))}
+    #fuel-mobile .fx-label,#fuel-mobile .fx-note{font-size:12px}
+    #fuel-mobile .fx-value{font-size:13px}
+    #fuel-mobile .fx-money input{font-size:21px}
+    #fuel-mobile .fx-presets button{font-size:12px}
+    #fuel-mobile .fx-actions button{font-size:12px;padding-inline:7px;gap:4px}
+    #fuel-mobile .fx-promos svg:last-child{display:none}
+    #fuel-mobile .fuel-phone .fx-field:not(.fx-money){padding-inline:6px}
+    #fuel-mobile .fx-bill,#fuel-mobile .fx-land,#fuel-mobile .fx-stop-card{padding:12px}
+    #fuel-mobile .fx-flag,#fuel-mobile .fx-fast-count{font-size:13px}
+    #fuel-mobile .fx-stop{gap:8px}
+    #fuel-mobile .fx-columns{gap:7px}
+    #fuel-mobile .fx-stop-card{padding:10px}
+    #fuel-mobile .fx-card-head{font-size:13px;gap:2px}
+    #fuel-mobile .fx-marker{padding:0 6px}
+    #fuel-mobile .fx-fast{padding:17px 14px}
+    #fuel-mobile .fx-card-ask b{font-size:20px}
+}
+@container (max-width: 306px) {
+    #fuel-mobile .fx-logo,#fuel-mobile .fx-promos svg:first-child{display:none}
+    #fuel-mobile .fx-budget{flex-wrap:wrap}
+    #fuel-mobile .fx-budget>div:first-child{min-width:110px}
+    #fuel-mobile .fx-card-head::before{font-size:12px}
+    #fuel-mobile .fx-card-head .fx-marker{min-width:18px;padding:0 3px}
+    #fuel-mobile .fx-stop-data b,#fuel-mobile .fx-stop-total b{font-size:13px}
+}
+*{box-sizing:border-box}
+:root{color-scheme:light dark;background:light-dark(#e6ebf3,#090d14);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+body{margin:0;padding:0 0 env(safe-area-inset-bottom);min-height:100svh}
+button{cursor:pointer}
+.review-views{display:flex;align-items:center;gap:3px;width:100%;max-width:396px;margin:0 auto 18px;background:light-dark(#d6deeb,#252a35);border-radius:15px;padding:3px}
+.review-views button{font:inherit;font-size:14px;color:light-dark(#384964,#d0d7e9);flex:1;white-space:nowrap;border:0;border-radius:12px;font-weight:600;min-height:44px;padding:0 6px;background:transparent}
+.review-views button[aria-pressed=true]{color:light-dark(#132849,#fff);background:light-dark(#fff,#414859);box-shadow:0 1px 5px #0001}
+.review{margin:0 auto;max-width:420px;padding:22px 12px}
+@media(min-width:480px) {
+    body{background-image:radial-gradient(light-dark(#a9b4c766,#8394b72b) .7px,transparent .9px);background-size:16px 16px}
+}
+@media(max-width:479px) {
+    .review{padding:0;max-width:none}
+    .review-views{background:light-dark(#dde4ed,#252a35);border-radius:0;max-width:none;padding:2px 4px;margin-bottom:0}
+    .review-views button{font-size:13px}
+    #fuel-mobile .fuel-phone{max-width:none;border-radius:0;box-shadow:none;min-height:calc(100svh - 48px - env(safe-area-inset-bottom))}
+}
+#fuel-mobile .fx-overlay{position:fixed;align-items:flex-end;justify-content:center;border-radius:0;overscroll-behavior:contain}
+#fuel-mobile .fx-pane{max-width:418px;max-height:calc(100dvh - 8px);padding-bottom:max(16px,env(safe-area-inset-bottom))}
+#fuel-mobile .fx-sheet-body{overflow:auto;overscroll-behavior:contain}
+@media(min-width:480px) {#fuel-mobile .fx-overlay{align-items:center}}
+@media(max-height:740px) {
+    #fuel-mobile .fx-screen{--gap:8px;padding-top:6px;padding-bottom:9px}
+    #fuel-mobile .fx-bill, #fuel-mobile .fx-land{padding:13px 15px}
+    #fuel-mobile .fx-matrix{gap:4px;padding-block:7px}
+    #fuel-mobile .fx-stop-card{gap:6px;padding-block:9px}
+    #fuel-mobile .fx-note{padding-top:7px;margin-top:8px}
+    #fuel-mobile .fx-fast{min-height:147px;padding-block:14px 19px}
+    #fuel-mobile .fx-gauge{margin-top:10px}
+}
+@media(max-height:664px){
+    #fuel-mobile .fx-screen{--gap:6px;padding-block:4px 6px}
+    #fuel-mobile .fx-brand{font-size:17px}
+    #fuel-mobile .fx-gauge .fx-track{margin-block:8px}
+    #fuel-mobile .fx-bill,#fuel-mobile .fx-land{padding:10px 13px}
+    #fuel-mobile .fx-bill .fx-price{font-size:34px;margin-block:5px}
+    #fuel-mobile .fx-matrix{gap:3px}
+    #fuel-mobile .fx-card-ask{padding-top:5px}
+    #fuel-mobile .fx-card-ask b{font-size:18px}
+    #fuel-mobile .fx-quick-cash .fx-row{min-height:44px}
+    #fuel-mobile .fx-stop-card{gap:4px}
+    #fuel-mobile .fx-land .fx-row>strong{font-size:21px}
+    #fuel-mobile .fx-compass{width:28px;height:28px}
+    #fuel-mobile .fx-stop-button{min-height:55px}
+}
+</style>
+</head>
+<body>
+<main class="review">
+    <nav class="review-views" aria-label="Propuestas de diseño">
+        <button type="button" data-design="matrix" aria-pressed="true">Comparador</button>
+        <button type="button" data-design="quick" aria-pressed="false">Carga rápida</button>
+        <button type="button" data-design="trip" aria-pressed="false">Ruta</button>
+    </nav>
+<div id="fuel-mobile">
+    <section aria-label="Comparador" data-variant="Comparador">
+        <div class="fuel-phone" data-view="matrix">
+            <div class="fx-screen"></div>
+            <div class="fx-overlay" hidden></div>
+            <span class="fx-announcement" role="status" aria-live="polite"></span>
+        </div>
+    </section>
+    <section aria-label="Carga rápida" data-variant="Carga rápida" hidden>
+        <div class="fuel-phone" data-view="quick">
+            <div class="fx-screen"></div>
+            <div class="fx-overlay" hidden></div>
+            <span class="fx-announcement" role="status" aria-live="polite"></span>
+        </div>
+    </section>
+    <section aria-label="Ruta" data-variant="Ruta" hidden>
+        <div class="fuel-phone" data-view="trip">
+            <div class="fx-screen"></div>
+            <div class="fx-overlay" hidden></div>
+            <span class="fx-announcement" role="status" aria-live="polite"></span>
+        </div>
+    </section>
+</div>
+</main>
+<script>
+(() => {
+'use strict';
+// Cálculo de la versión publicada. Los tres diseños usan las mismas operaciones.
+function onlyNumber(value) {
+    var clean = String(value).trim().replace(/^\$\s*/, "");
+    if (!/^(\d+|\d{1,3}(\.\d{3})+)$/.test(clean)) {
+        return 0;
+    }
+    var number = Number(clean.replace(/\./g, ""));
+    return Number.isSafeInteger(number) ? number : 0;
+}
+
+function parseDistance(text) {
+    var value = text.trim().replace(",", ".");
+    if (!value) {
+        return null;
+    }
+    if (!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(value)) {
+        return NaN;
+    }
+    var km = Number(value);
+    return Number.isSafeInteger(Math.round(km * 1000)) ? km : NaN;
+}
+
+function calculateFuel(initialBudget, fuelPrice, useCopecPay, useJumbo, useScotia, useCaja, selectedCoupon) {
+    var discountCopec = useCopecPay ? 10 : 0;
+    var discountJumbo = useJumbo ? 100 : 0;
+    var discountScotia = useScotia ? 75 : 0;
+    var discountCaja = useCaja ? 15 : 0;
+    var discountCoupon = selectedCoupon || 0;
+
+    var totalDiscount = useCaja
+        ? discountCaja
+        : discountCopec + discountJumbo + discountScotia + discountCoupon;
+
+    var discountedPrice = fuelPrice - totalDiscount;
+    var iterations = [];
+
+    if (!Number.isSafeInteger(initialBudget) || !Number.isSafeInteger(fuelPrice) ||
+        initialBudget <= 0 || fuelPrice <= 0 || discountedPrice <= 0) {
+        return {
+            fuelPrice: fuelPrice,
+            totalDiscount: totalDiscount,
+            discountedPrice: discountedPrice,
+            iterations: [],
+            finalAskAmount: 0,
+            finalLiters: 0,
+            finalAmountToPay: 0,
+            finalDifference: 0,
+            extraAmountFromDiscount: 0
+        };
+    }
+
+    var amountToMaximize = initialBudget;
+    var maxIterations = 100;
+
+    for (var i = 1; i <= maxIterations; i++) {
+        var liters = amountToMaximize / fuelPrice;
+        var saving = liters * totalDiscount;
+        var amountToAsk = initialBudget + saving;
+        var difference = amountToAsk - amountToMaximize;
+        var realAmountToPay = amountToMaximize - saving;
+
+        if (realAmountToPay < 0) {
+            realAmountToPay = 0;
+        }
+
+        iterations.push({
+            iteration: i,
+            amountToMaximize: amountToMaximize,
+            liters: liters,
+            saving: saving,
+            amountToAsk: amountToAsk,
+            difference: difference,
+            initialBudget: initialBudget,
+            realAmountToPay: realAmountToPay
+        });
+
+        if (difference >= 0 && difference < 1) {
+            break;
+        }
+
+        amountToMaximize = amountToAsk;
+    }
+
+    // La última iteración puede quedar a una fracción de peso del presupuesto.
+    // Con el precio neto exacto, dos ofertas equivalentes dan los mismos litros.
+    var finalLiters = initialBudget / discountedPrice;
+    var finalSaving = finalLiters * totalDiscount;
+    var finalPayment = finalLiters * discountedPrice;
+
+    return {
+        fuelPrice: fuelPrice,
+        totalDiscount: totalDiscount,
+        discountedPrice: discountedPrice,
+        iterations: iterations,
+        finalAskAmount: initialBudget + finalSaving,
+        finalLiters: finalLiters,
+        finalAmountToPay: finalPayment,
+        finalDifference: Math.max(0, initialBudget - finalPayment),
+        extraAmountFromDiscount: finalSaving
+    };
+}
+
+function compareTrips(litersA, litersB, distances, rate) {
+    var gain = litersA - litersB;
+    var cheaper = gain > 0 ? "A" : gain < 0 ? "B" : "";
+    var result = {
+        cheaper: cheaper,
+        best: cheaper,
+        extraLiters: Math.abs(gain),
+        limitKm: Math.abs(gain) * rate
+    };
+    if (!distances) {
+        return result;
+    }
+
+    // El tramo común se cancela. Un saldo positivo favorece a A.
+    var extraKm = distances.a - distances.b;
+    var balanceKm = gain * rate - extraKm;
+    // Evita decidir por errores de coma flotante en el punto de equilibrio.
+    if (Math.abs(balanceKm) < 1e-9) {
+        balanceKm = 0;
+    }
+    result.best = balanceKm > 0 ? "A" : balanceKm < 0 ? "B" : "";
+    result.netKm = Math.abs(balanceKm);
+    result.netLiters = result.netKm / rate;
+    result.detourKm = cheaper === "B" ? -extraKm : extraKm;
+    result.routes = [
+        { distance: distances.a, used: distances.a / rate, net: litersA - distances.a / rate },
+        { distance: distances.b, used: distances.b / rate, net: litersB - distances.b / rate }
+    ];
+    return result;
+}
+
+// Datos de prueba. La comparación inicial deja medio litro de diferencia en la bomba.
+const initial = () => ({
+    view: 'matrix', compare: true, mode: 'city', city: '10,5', highway: '14,5',
+    amount: '15000', priceA: '1360', priceB: '1310', kmA: '2', kmB: '10',
+    A: { copec: true, jumbo: true, scotia: false, caja: false, coupon: 0 }, B: null
+});
+const coupons = [0, 15, 30, 40, 60, 100];
+const promos = { copec: ['CopecPay', 10], jumbo: ['Código Jumbo', 100],
+                 scotia: ['Scotiabank crédito', 75], caja: ['Caja Los Andes', 15] };
+const modes = { city: 'Ciudad', highway: 'Carretera' };
+const views = {matrix:'Comparador', quick:'Carga rápida', trip:'Ruta'};
+const amountKeys = ['amount','priceA','priceB'];
+const numericKeys = [...amountKeys,'kmA','kmB','city','highway'];
+const digits = new Intl.NumberFormat('es-CL', {maximumFractionDigits:0});
+const decimals = new Intl.NumberFormat('es-CL', {maximumFractionDigits:3});
+const litersFormat = new Intl.NumberFormat('es-CL', {minimumFractionDigits:3, maximumFractionDigits:3});
+const money = n => '$' + digits.format(n);
+const km = n => (n > 0 && n < 0.001 ? '‹0,001' : decimals.format(n)) + ' km';
+const liters = n => (n > 0 && n < 0.001 ? '‹0,001' : litersFormat.format(n)) + ' L';
+const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;')
+    .replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+
+function validDiscount(d) {
+    return !!d && Object.keys(promos).every(k => typeof d[k] === 'boolean')
+        && coupons.includes(d.coupon)
+        && !(d.caja && (d.copec || d.jumbo || d.scotia || d.coupon))
+        && !(d.scotia && (d.copec || d.jumbo)) && !(d.jumbo && d.coupon);
+}
+function toggleDiscount(d, key) {
+    if (!(key in promos)) return;
+    d[key] = !d[key];
+    if (!d[key]) return;
+    if (key === 'caja') {
+        d.copec = d.jumbo = d.scotia = false;
+        d.coupon = 0;
+    } else {
+        d.caja = false;
+        if (key === 'scotia') d.copec = d.jumbo = false;
+        if (key === 'jumbo') d.coupon = 0;
+        if (key === 'copec' || key === 'jumbo') d.scotia = false;
+    }
+}
+function selectCoupon(d, value) {
+    if (d.caja || !coupons.includes(value)) return;
+    d.coupon = value;
+    if (value) d.jumbo = false;
+}
+function validField(key, value) {
+    if (typeof value !== 'string' || value.length > 17) return false;
+    if (amountKeys.includes(key)) return !!onlyNumber(value);
+    const n = parseDistance(value);
+    return key in modes ? n > 0 && Number.isFinite(n) : n === null || Number.isFinite(n);
+}
+function restore(saved) {
+    const s = initial();
+    if (!saved || typeof saved !== 'object') return s;
+    if (Object.keys(views).includes(saved.view)) s.view = saved.view;
+    if (Object.keys(modes).includes(saved.mode)) s.mode = saved.mode;
+    if (typeof saved.compare === 'boolean') s.compare = saved.compare;
+    for (const k of numericKeys) {
+        if (validField(k, saved[k]) || (k === 'priceB' && saved[k] === '')) s[k] = saved[k];
+    }
+    for (const key of ['A','B']) {
+        const d = saved[key];
+        if (validDiscount(d)) s[key] = {copec:d.copec, jumbo:d.jumbo, scotia:d.scotia, caja:d.caja, coupon:d.coupon};
+    }
+    return s;
+}
+
+function evaluateLoad(s) {
+    const budget = onlyNumber(s.amount);
+    function fuel(station) {
+        const d = s[station] || s.A;
+        return calculateFuel(budget, onlyNumber(s['price'+station]), d.copec, d.jumbo, d.scotia, d.caja, d.coupon);
+    }
+    const a = fuel('A'), b = fuel('B');
+    const da = parseDistance(s.kmA), db = parseDistance(s.kmB);
+    const both = s.compare && Number.isFinite(da) && Number.isFinite(db);
+    const route = both ? {a:da,b:db} : null;
+    const error = !budget ? 'Ingresa el presupuesto.' : a.discountedPrice <= 0 ?
+        'Revisa el precio de A.' : s.compare && b.discountedPrice <= 0 ? 'Revisa el precio de B.' :
+        s.compare && (Number.isNaN(da) || Number.isNaN(db)) ? 'Revisa las distancias.' :
+        !(parseDistance(s.city) > 0 && parseDistance(s.highway) > 0) ? 'Revisa el rendimiento.' : '';
+    const results = {};
+    if (s.compare && !error) {
+        for (const mode of Object.keys(modes)) {
+            results[mode] = compareTrips(a.finalLiters, b.finalLiters, route, parseDistance(s[mode]));
+        }
+    }
+    const t = results[s.mode];
+    const best = t ? t.best : '';
+    const choice = best === 'B' ? b : a;
+    const partial = s.compare && ((da === null) !== (db === null));
+    const bigTitle = error ? 'Faltan datos' : !s.compare ? 'Monto a pedir' :
+        !best ? 'Empate · Pide en A' : 'Pide en la estación ' + best;
+    const net = !t ? 0 : both ? t.netLiters : t.extraLiters;
+    const range = !t ? 0 : both ? t.netKm : t.limitKm;
+    const lead = error || (!s.compare ? 'Ahorras ' + money(a.extraAmountFromDiscount) + ' en la carga'
+        : !best ? (both ? 'Igual combustible neto' : 'Mismo precio por litro')
+        : '+' + liters(net) + (both ? ' netos' : ' por precio') + ' · +' + km(range));
+    const note = !t ? '' : !t.cheaper ? (both ? 'A igual precio, decide la distancia.' : 'Sin margen para un desvío extra.')
+        : !both ? (partial ? 'Falta una distancia. ' : '') + 'Límite a ' + t.cheaper + ' · ' + km(t.limitKm)
+        : t.detourKm > 0 ? t.cheaper + ' suma ' + km(t.detourKm) + ' · Límite ' + km(t.limitKm)
+        : (t.detourKm === 0 ? 'Igual distancia' : t.cheaper + ' queda ' + km(-t.detourKm) + ' más cerca')
+          + ' · Límite ' + km(t.limitKm);
+    return {a,b,budget,both,partial,results,t,best,choice,error,lead,note,bigTitle,
+        stations:s.compare?['A','B']:['A'], ask:error?'—':money(choice.finalAskAmount),
+        volume:error?'—':liters(choice.finalLiters)};
+}
+
+
+// Datos solo de esta calculadora, en el navegador del dispositivo.
+const storageKey = 'combustible.movil.v1';
+let available = true;
+let stored = initial();
+function loadData() {
+    try {
+        const saved = localStorage.getItem(storageKey);
+        if (saved) stored = restore(JSON.parse(saved));
+    } catch { available = false; }
+    return restore(stored);
+}
+function persist() {
+    const copy = restore(state);
+    for (const k of numericKeys) {
+        if (!validField(k, state[k]) && !(k === 'priceB' && state[k] === '')) copy[k] = stored[k];
+    }
+    stored = copy;
+    try {
+        localStorage.setItem(storageKey, JSON.stringify(copy));
+        available = true;
+    } catch { available = false; }
+}
+function forget() {
+    stored = initial();
+    try { localStorage.removeItem(storageKey); available = true; } catch { available = false; }
+}
+function storageText() {
+    return available ? 'Los tres diseños comparten tus datos. Se guardan en este navegador hasta que los borres.'
+        : 'El navegador no permite guardar datos. Los cambios duran mientras tengas abierta esta página.';
+}
+
+// Los datos se comparten entre las propuestas. Los paneles no ocupan espacio al cerrarlos.
+const root = document.getElementById('fuel-mobile');
+const phones = [...root.querySelectorAll('.fuel-phone')];
+let state = loadData();
+let panel = '', activeStation = 'A', step = 0, originAction = '', currentPhone = null;
+const icon = (name, size=18) => `<i data-lucide="${name}" aria-hidden="true" style="width:${size}px;height:${size}px"></i>`;
+const button = (act,label,classes='',aria='',pressed=null) =>
+    `<button type="button" data-act="${act}" class="${classes} cursor-interaction"${aria?' aria-label="'+aria+'"':''}${pressed===null?'':' aria-pressed="'+pressed+'"'}>${label}</button>`;
+const slot = (key, cls='', tag='div') => `<${tag} class="${cls}" data-slot="${key}"></${tag}>`;
+const control = (key,title) => button('panel:'+key, title+icon('chevron-right',16), 'fx-line');
+const sizeLabel = { amount:'Presupuesto en pesos',priceA:'Precio por litro en A',priceB:'Precio por litro en B',
+    kmA:'Kilómetros a A, opcional',kmB:'Kilómetros a B, opcional',city:'Rendimiento en ciudad',highway:'Rendimiento en carretera' };
+function shown(key) {
+    const val = state[key];
+    return amountKeys.includes(key) && onlyNumber(val) ? digits.format(onlyNumber(val)) : val;
+}
+function field(key, cls='') {
+    const clp = amountKeys.includes(key);
+    const rate = key in modes;
+    return `<label class="fx-field ${cls}">${clp?'<span>$</span>':''}<input type="text" autocomplete="off"
+        aria-label="${sizeLabel[key]}" inputmode="${clp?'numeric':'decimal'}" data-field="${key}"
+        value="${esc(shown(key))}" placeholder="—" maxlength="${clp?'12':'10'}" enterkeyhint="done">
+        ${clp?'':`<span>${rate?'km/L':'km'}</span>`}</label>`;
+}
+function topbar() {
+    return `<header class="fx-head">
+        <div class="fx-brand"><span class="fx-logo">${icon('fuel',20)}</span>Combustible</div>
+        <div class="fx-head-actions">
+            ${button('compare','Comparar <span class="fx-switch"></span>','fx-toggle','Comparar estaciones',state.compare)}
+            ${button('panel:settings',icon('sliders-horizontal',20),'fx-icon','Ajustes')}
+        </div>
+    </header>`;
+}
+function picker() {
+    return `<div class="fx-mode" role="group" aria-label="Tipo de recorrido">${Object.keys(modes).map(key=>
+        button('mode:'+key,modes[key],'',modes[key],state.mode===key)).join('')}</div>`;
+}
+function budgetRow() {
+    return `<div class="fx-row fx-budget">
+        <div><span class="fx-muted">Presupuesto ${icon('pencil-line',13)}</span>${field('amount','fx-money')}</div>
+        ${state.compare ? picker() : button('panel:amounts',icon('wallet')+' Montos','fx-soft')}
+    </div>`;
+}
+function actions() {
+    return `<div class="fx-actions">
+        ${button('panel:discount',icon('ticket-percent',19)+slot('promos','','span')+icon('chevron-right',15),'fx-promos','Configurar descuentos y cupón')}
+        ${button('panel:detail',icon('receipt-text',17)+' Detalle','fx-detail','Detalle del cálculo')}
+    </div>`;
+}
+function matrix(sides) {
+    function row(title, content, css='') {
+        return `<div class="fx-gridrow ${css}"><div class="fx-label">${title}</div>${sides.map(content).join('')}</div>`;
+    }
+    return `${budgetRow()}
+        <div class="fx-matrix ${state.compare?'':'fx-solo'}">
+            ${row('Estación',k=>slot('badge'+k,'fx-badgebox'),'fx-first')}
+            ${row('Precio/L',k=>field('price'+k))}
+            ${state.compare?row('Distancia',k=>field('km'+k)):''}
+            ${row('Precio final',k=>slot('unit'+k,'fx-value'),'fx-rule')}
+            ${row('Carga',k=>slot('liters'+k,'fx-value'))}
+            ${state.compare?row('Litros netos',k=>slot('net'+k,'fx-value'),'fx-last'):''}
+        </div>
+        ${slot('matrixResult','fx-bill','section')}
+        ${actions()}`;
+}
+function quick(sides) {
+    return `${slot('quickResult','fx-fast','section')}
+        <div class="fx-quick-cash">
+            <div class="fx-row">
+                <strong>Presupuesto</strong>
+                ${field('amount','fx-money')}
+            </div>
+            <div class="fx-presets">${[10000,15000,20000].map(n=>button('amount:'+n,money(n),'','',onlyNumber(state.amount)===n)).join('')}
+                ${button('panel:amounts',icon('plus',16)+' Más','')}</div>
+        </div>
+        <div class="fx-stops">${sides.map(k=>button('station:'+k,slot('stop'+k,'fx-stop','span'),'fx-stop-button','Editar estación '+k)).join('')}</div>
+        ${state.compare?`<div class="fx-road-mode">${picker()}${slot('limit','fx-limit')}</div>`:''}
+        ${actions()}`;
+}
+function route(sides) {
+    return `${budgetRow()}
+        ${slot('roadResult','fx-land','section')}
+        <div class="fx-columns ${state.compare?'':'fx-one'}">${sides.map(k=>`
+            <div class="fx-stop-card" data-station="${k}">
+                ${slot('badge'+k,'fx-card-head')}
+                <div class="fx-card-input"><span>Precio por litro</span>${field('price'+k)}</div>
+                ${state.compare?`<div class="fx-card-input"><span>Distancia</span>${field('km'+k)}</div>`:''}
+                ${slot('ask'+k,'fx-card-ask')}
+            </div>`).join('')}
+        </div>
+        ${actions()}`;
+}
+function compose(view) {
+    const sides = state.compare ? ['A','B'] : ['A'];
+    const body = view === 'matrix' ? matrix(sides) : view==='quick' ? quick(sides) : route(sides);
+    return topbar() + body + '<div class="fx-save-warning" role="status" hidden></div>';
+}
+function routeGraph(m) {
+    const t = m.t;
+    if (!t || !t.cheaper) return '';
+    if (t.routes && t.detourKm <= 0) {
+        const advantage = t.detourKm === 0 ? 'Misma distancia' : t.cheaper+' queda '+km(-t.detourKm)+' más cerca';
+        return `<div class="fx-note">${icon('route',17)} ${advantage} · Sin desvío extra</div>
+            <div class="fx-row fx-track-label">Límite hacia ${t.cheaper} · ${km(t.limitKm)}</div>`;
+    }
+    const delta = t.routes ? Math.max(0,t.detourKm) : 0;
+    const max = Math.max(delta,t.limitKm,0.001);
+    const threshold = t.limitKm / max * 100;
+    const distance = delta / max * 100;
+    const over = delta > t.limitKm + 1e-9;
+    const labels = !t.routes ? 'Desvío máximo hacia '+t.cheaper : 'Desvío hacia '+t.cheaper;
+    const note = !t.routes ? (m.partial?'Falta una distancia':'Sin distancias') :
+        !t.best ? 'En el límite' : (over?'Exceso ':'Margen ') + km(t.netKm);
+    return `<div class="fx-gauge" aria-label="${esc(m.note)}">
+        <div class="fx-row"><span>${labels}</span><b>${km(!t.routes?t.limitKm:Math.abs(t.detourKm))}</b></div>
+        <div class="fx-track" aria-hidden="true">
+            <span class="fx-track-run" style="width:${t.routes?distance:threshold}%"></span>
+            ${over?`<span class="fx-track-over" style="left:${threshold}%"></span>`:''}
+            <span class="fx-track-cap" style="left:${threshold}%"></span>
+            ${t.routes?`<span class="fx-track-pin" style="left:${distance}%"></span>`:''}
+        </div>
+        <div class="fx-row fx-track-label"><span>${t.routes?'Límite '+km(t.limitKm):'0 km'}</span><span class="${over?'fx-over':''}">${note}</span></div>
+    </div>`;
+}
+function parts(m) {
+    const p = {}, t = m.t;
+    const heading = !t ? m.bigTitle : !m.best ? 'Empate' : (m.both?'Conviene ':'Por precio gana ') + m.best;
+    const value = m.error?'':m.ask;
+    const amount = n => money(n);
+    const alert = `<div class="fx-invalid" role="alert">${icon('circle-help',22)} ${m.error}</div>`;
+    p.promos = 'Descuentos <b>' + (state.compare && state.B ?
+        'A / B' : (m.a.totalDiscount?'−'+money(m.a.totalDiscount)+'/L':'Sin aplicar')) + '</b>';
+    for (const [i,k] of m.stations.entries()) {
+        const r = i ? m.b : m.a, win = m.best === k;
+        const ok = r.iterations.length > 0;
+        const tag = win ? icon('circle-check',17) : '';
+        p['badge'+k] = `<span class="fx-marker ${win?'fx-best':''}">${tag}${k}</span>`;
+        p['unit'+k] = r.discountedPrice > 0 ? money(r.discountedPrice) : '—';
+        p['liters'+k] = ok ? liters(r.finalLiters) : '—';
+        p['net'+k] = t && t.routes ? `<b class="${win?'fx-good':''}">${liters(t.routes[i].net)}</b>` : '—';
+        p['ask'+k] = `<span>Pide en ${k}</span><b>${ok?amount(r.finalAskAmount):'—'}</b>`;
+        const dist = parseDistance(state['km'+k]);
+        const place = state.compare ? (Number.isFinite(dist)?km(dist):'Sin distancia') : p['unit'+k]+' final';
+        p['stop'+k] = `<span class="fx-stop-letter ${win?'fx-best':''}">${k}</span>
+            <span class="fx-stop-data"><b>${r.fuelPrice?money(r.fuelPrice)+'/L':'Sin precio'}</b><small>${place}</small></span>
+            <span class="fx-stop-total"><small>${t && t.routes?'Litros netos':'Carga'}</small>
+            <b>${t && t.routes?p['net'+k]:p['liters'+k]}</b></span>${icon('pencil-line',17)}`;
+    }
+    p.matrixResult = m.error ? alert : `<div class="fx-row"><span class="fx-flag">${icon('circle-check',17)}${m.bigTitle}</span><span>${m.volume}</span></div>
+        <strong class="fx-price">${value}</strong>
+        <div class="fx-lead">${m.lead}</div>
+        ${m.note?`<div class="fx-note">${icon('route',15)} ${m.note}</div>`:''}`;
+    p.quickResult = m.error?alert:`<div class="fx-row"><span class="fx-flag">${icon('fuel',17)}${m.bigTitle}</span>
+        <span class="fx-fast-count">${m.volume}</span></div>
+        <strong class="fx-price">${value}</strong>
+        <div class="fx-lead">${icon('arrow-up-right',17)}${m.lead}</div>
+        <div class="fx-ribs" aria-hidden="true"></div>`;
+    p.limit = t && t.cheaper ? `<small>Límite hacia ${t.cheaper}</small><b>${km(t.limitKm)}</b>` :
+        (m.error?'—':'Precio igual');
+    p.roadResult = m.error ? alert : `<div class="fx-row"><strong>${heading}</strong>
+        <span class="fx-compass">${icon('navigation',20)}</span></div>
+        <div class="fx-lead">${m.lead}</div>
+        ${t && t.cheaper ? routeGraph(m) : `<div class="fx-note">${state.compare?'Mismo precio final por litro':m.volume+' · Pagas '+money(m.budget)}</div>`}`;
+    return p;
+}
+
+// Edición de preferencias y desglose, solo cuando se solicitan.
+function priceSheet(side) {
+    return `<div class="fx-pair">
+        <div><p>Precio por litro</p>${field('price'+side)}</div>
+        ${state.compare?`<div><p>Distancia</p>${field('km'+side)}</div>`:''}
+    </div>
+    <p class="fx-muted">${state.compare?'Distancias opcionales desde el mismo punto de partida.':'Precio en pesos por litro antes de aplicar descuentos.'}</p>
+    ${slot('editSummary','fx-sheet-total')}`;
+}
+function discountSheet() {
+    const split = state.compare && !!state.B, d = split ? state[activeStation] : state.A;
+    const top = state.compare ? button('link', 'Mismos descuentos para ambas<span class="fx-switch"></span>','fx-toggle fx-wide','',!split) : '';
+    const select = split?`<div class="fx-mode">${['A','B'].map(k=>button('active:'+k,'Estación '+k,'','',activeStation===k)).join('')}</div>`:'';
+    return top + select + `<div class="fx-discount-list">${Object.entries(promos).map(([key,[label,price]])=>
+        button('promo:'+key,`<span class="fx-tick">${d[key]?icon('check',15):''}</span>${label}<b>−${money(price)}/L</b>`,'fx-promo','',d[key])).join('')}</div>
+        <div class="fx-row"><strong>Cupón Copec</strong><span class="fx-muted">Solo uno</span></div>
+        ${d.caja?'<p>Caja Los Andes excluye otros descuentos.</p>':
+            `<div class="fx-picks">${coupons.map(n=>button('coupon:'+n,n?money(n)+'/L':'Sin cupón','','',n===d.coupon)).join('')}</div>`}
+        <p class="fx-muted">Las promociones incompatibles se desactivan al elegir otra.</p>`;
+}
+function detailSheet(m) {
+    if (m.error) return `<p role="alert">${m.error}</p>`;
+    const t = m.t;
+    const row = (key,values) => `<tr><th scope="row">${key}</th>${values.map(v=>`<td>${v}</td>`).join('')}</tr>`;
+    const info = (key,fn) => row(key,m.stations.map((k,i)=>fn(i?m.b:m.a,i)));
+    return `<table class="fx-table"><thead><tr><th>Por estación</th>${m.stations.map(k=>`<th scope="col">${k}</th>`).join('')}</tr></thead>
+        <tbody>${info('Por litro',r=>money(r.fuelPrice))}
+        ${info('Descuento/L',r=>money(r.totalDiscount))}
+        ${info('Precio final/L',r=>money(r.discountedPrice))}
+        ${info('Monto a pedir',r=>money(r.finalAskAmount))}
+        ${info('Pago',r=>money(r.finalAmountToPay))}
+        ${info('Ahorro',r=>money(r.extraAmountFromDiscount))}
+        ${info('Carga',r=>liters(r.finalLiters))}
+        ${m.both?info('Distancia',(_,i)=>km(t.routes[i].distance))+info('Consumo',(_,i)=>liters(t.routes[i].used))+
+            info('Litros netos',(_,i)=>liters(t.routes[i].net)):''}</tbody></table>
+        ${t?`<div class="fx-limit-box">${Object.entries(m.results).map(([k,r])=>
+            `<div><span>${modes[k]} · ${state[k]} km/L</span><b>${r.best?'Conviene '+r.best:'Empate'}</b><small>Límite ${km(r.limitKm)}</small></div>`).join('')}</div>
+            <p class="fx-muted">${m.note || 'El precio final por litro es igual.'}</p>`:''}
+        ${control('steps','Ver iteraciones')}`;
+}
+function stepsSheet(m) {
+    if (m.error) return `<p>${m.error}</p>`;
+    const entries = (activeStation==='B'?m.b:m.a).iterations;
+    step = Math.max(0,Math.min(step,entries.length-1));
+    const i = entries[step];
+    const items = [['Monto inicial',money(i.initialBudget)],['Monto a maximizar',money(i.amountToMaximize)],['Litros',liters(i.liters)],
+        ['Ahorro',money(i.saving)],['Monto a pedir',money(i.amountToAsk)],['Pago estimado',money(i.realAmountToPay)],['Diferencia',money(Math.abs(i.difference))]];
+    return `${state.compare?`<div class="fx-mode">${['A','B'].map(k=>button('active:'+k,'Estación '+k,'','',activeStation===k)).join('')}</div>`:''}
+    <div class="fx-row">${button('prev',icon('chevron-left'),'fx-icon','Anterior')}<b>Paso ${step+1} de ${entries.length}</b>${button('next',icon('chevron-right'),'fx-icon','Siguiente')}</div>
+    <table class="fx-table"><tbody>${items.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>
+    <p class="fx-muted">El resultado final usa el precio rebajado sin redondear. Las iteraciones muestran cómo se aprovecha el ahorro.</p>`;
+}
+function sheetContent(m) {
+    const pages = {
+        settings: () => ['Ajustes', control('discount','Descuentos y cupones')+
+            control('rates','Rendimiento del auto')+control('amounts','Montos rápidos')+
+            control('detail','Detalle e iteraciones')+
+            button('clearKm','Borrar distancias'+icon('eraser'),'fx-line')+
+            button('panel:reset','Restablecer datos'+icon('rotate-ccw'),'fx-line fx-danger')+
+            `<p class="fx-muted">${storageText()}</p>`],
+        amounts: () => ['Presupuesto', field('amount')+`<div class="fx-picks">${[5000,10000,15000,20000,25000,30000,35000,40000,45000]
+             .map(n=>button('amount:'+n,money(n),'','',onlyNumber(state.amount)===n)).join('')}</div>`],
+        station: () => ['Estación '+activeStation, priceSheet(activeStation)],
+        discount: () => ['Descuentos',discountSheet()],
+        rates: () => ['Rendimiento',`<div class="fx-pair">${Object.keys(modes).map(k=>`<div><p>${modes[k]}</p>${field(k)}</div>`).join('')}</div>
+            <p class="fx-muted">Usamos el mismo rendimiento para ambas rutas. Ingresa el consumo en kilómetros por litro.</p>${slot('editSummary','fx-sheet-total')}`],
+        detail: () => ['Detalle de la carga',detailSheet(m)],
+        steps: () => ['Iteraciones',stepsSheet(m)],
+        reset: () => ['Restablecer datos',`<p>Se borrarán los datos que comparten los tres diseños y volverán los valores del ejemplo.</p>${button('reset','Restablecer','fx-reset')}`]
+    };
+    const [title,html] = pages[panel]();
+    return `<div class="fx-pane" role="dialog" aria-modal="true" aria-label="${title}">
+        <div class="fx-row fx-sheet-head"><strong>${title}</strong>${button('close',icon('x',20),'fx-icon','Cerrar')}</div>
+        <div class="fx-sheet-body">${html}</div>
+        ${button('close',panel==='reset'?'Cancelar':'Listo','fx-close')}
+    </div>`;
+}
+/* Icons from Lucide
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+*/
+const iconSet = {
+  "chevron-right": "<path d=\"m9 18 6-6-6-6\"/>",
+  "fuel": "<path d=\"M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5\"/><path d=\"M14 21V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16\"/><path d=\"M2 21h13\"/><path d=\"M3 9h11\"/>",
+  "sliders-horizontal": "<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>",
+  "pencil-line": "<path d=\"M13 21h8\"/><path d=\"m15 5 4 4\"/><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/>",
+  "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>",
+  "ticket-percent": "<path d=\"M2 9a3 3 0 1 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 1 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"/><path d=\"M9 9h.01\"/><path d=\"m15 9-6 6\"/><path d=\"M15 15h.01\"/>",
+  "receipt-text": "<path d=\"M13 16H8\"/><path d=\"M14 8H8\"/><path d=\"M16 12H8\"/><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>",
+  "plus": "<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>",
+  "route": "<circle cx=\"6\" cy=\"19\" r=\"3\"/><path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\"/><circle cx=\"18\" cy=\"5\" r=\"3\"/>",
+  "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>",
+  "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>",
+  "arrow-up-right": "<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>",
+  "navigation": "<polygon points=\"3 11 22 2 13 21 11 13 3 11\"/>",
+  "check": "<path d=\"M20 6 9 17l-5-5\"/>",
+  "chevron-left": "<path d=\"m15 18-6-6 6-6\"/>",
+  "eraser": "<path d=\"M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21\"/><path d=\"m5.082 11.09 8.828 8.828\"/>",
+  "rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>",
+  "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>"
+};
+function hydrateIcons() {
+    for (const tag of root.querySelectorAll('i[data-lucide]')) {
+        const id = tag.dataset.lucide;
+        const width = parseInt(tag.style.width,10)||18;
+        tag.outerHTML = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" data-lucide="'+id+'" width="'+width+'" height="'+width+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+iconSet[id]+'</svg>';
+    }
+}
+
+// Actualiza cifras y avisos sin reemplazar el campo que tiene el teclado abierto.
+function refresh() {
+    const m = evaluateLoad(state);
+    const out = parts(m);
+    out.editSummary = m.error || m.bigTitle + ' · ' + m.ask;
+    for (const phone of phones) {
+        for (const node of phone.querySelectorAll('[data-slot]')) {
+            node.innerHTML = out[node.dataset.slot] || '';
+        }
+        for (const node of phone.querySelectorAll('[data-station]')) {
+            node.classList.toggle('fx-selected',node.dataset.station === m.best);
+        }
+        for (const field of phone.querySelectorAll('[data-field]')) {
+            const key = field.dataset.field;
+            if (field!==document.activeElement) field.value = shown(key);
+            const invalidPrice = key === 'priceA' ? m.a.discountedPrice <= 0 : key === 'priceB' && m.b.discountedPrice <= 0;
+            field.setAttribute('aria-invalid',String(!validField(key,state[key]) || invalidPrice));
+        }
+        for (const b of phone.querySelectorAll('[data-act^="amount:"]')) {
+            b.setAttribute('aria-pressed',String(onlyNumber(state.amount)===Number(b.dataset.act.split(':')[1])));
+        }
+        const issue = phone.querySelector('.fx-save-warning');
+        issue.hidden = available;
+        issue.textContent = available ? '' : storageText();
+        phone.querySelector('.fx-announcement').textContent = m.error || [m.bigTitle,m.ask,m.lead,m.note].join('. ');
+    }
+    hydrateIcons();
+}
+function redraw() {
+    const m = evaluateLoad(state);
+    for (const phone of phones) {
+        const screen = phone.querySelector('.fx-screen');
+        const overlay = phone.querySelector('.fx-overlay');
+        const open = !!panel && phone === currentPhone;
+        screen.innerHTML = compose(phone.dataset.view);
+        screen.inert = open;
+        overlay.hidden = !open;
+        overlay.innerHTML = open ? sheetContent(m) : '';
+    }
+    refresh();
+}
+function setFocus(phone, key) {
+    const target = [...phone.querySelectorAll('[data-act]')].find(el=>el.dataset.act===key);
+    if (target) target.focus({preventScroll:true});
+}
+function dismiss() {
+    const last = currentPhone;
+    panel = '';
+    currentPhone = null;
+    redraw();
+    if (last) setFocus(last,originAction);
+}
+function act(phone, id) {
+    const [verb, value] = id.split(':');
+    const hadPanel = !!panel;
+    if (verb==='close') { dismiss(); return; }
+    if (verb==='panel' || verb==='station') {
+        if (!panel) originAction = id;
+        currentPhone = phone;
+        step = 0;
+        panel = verb==='station' ? 'station' : value;
+        activeStation = verb==='station'?value:'A';
+    } else if (verb==='active') {
+        activeStation = value; step = 0;
+    } else if (verb==='prev' || verb==='next') {
+        step += verb==='prev'?-1:1;
+    } else if (verb==='reset') {
+        const view = state.view;
+        state = initial();
+        state.view = view;
+        forget();
+        dismiss();
+        return;
+    } else {
+        if (verb==='compare') state.compare = !state.compare;
+        if (verb==='mode') state.mode = value;
+        if (verb==='link') {
+            state.B = state.B ? null : {...state.A};
+            activeStation = state.B ? 'B' : 'A';
+        }
+        if (verb==='promo') toggleDiscount(state[activeStation]||state.A,value);
+        if (verb==='coupon') selectCoupon(state[activeStation]||state.A,Number(value));
+        if (verb==='amount') state.amount = value;
+        if (verb==='clearKm') state.kmA = state.kmB = '';
+        persist();
+        if (panel && (verb==='amount' || verb==='clearKm')) { dismiss(); return; }
+    }
+    redraw();
+    if (verb==='panel' || verb==='station') {
+        const editor = phone.querySelector('.fx-pane input');
+        if (editor && verb==='station') editor.focus();
+        else phone.querySelector('.fx-pane button').focus({preventScroll:true});
+    } else if (!hadPanel || panel) setFocus(phone,id);
+}
+root.addEventListener('input', e=>{
+    const key = e.target.dataset.field;
+    if (!numericKeys.includes(key)) return;
+    state[key] = e.target.value.trim();
+    persist();
+    refresh();
+});
+root.addEventListener('focusin', e=>{
+    if (e.target.matches('input[data-field]')) e.target.select();
+});
+root.addEventListener('focusout', e=>{
+    const key = e.target.dataset.field;
+    if (!numericKeys.includes(key)) return;
+    if (validField(key,state[key]) && amountKeys.includes(key)) state[key]=String(onlyNumber(state[key]));
+    e.target.value = shown(key);
+});
+root.addEventListener('click', e=>{
+    const phone = e.target.closest('.fuel-phone');
+    if (!phone) return;
+    if (e.target.classList.contains('fx-overlay')) { dismiss(); return; }
+    const btn = e.target.closest('[data-act]');
+    if (btn) act(phone,btn.dataset.act);
+});
+root.addEventListener('keydown', e=>{
+    if (e.key==='Enter' && e.target.matches('input[data-field]')) {e.preventDefault(); e.target.blur();}
+    if (panel && e.key==='Escape') {e.preventDefault();dismiss();}
+});
+redraw();
+
+const options = document.querySelector('.review-views');
+function selectDesign(view) {
+    for (const phone of phones) phone.parentElement.hidden = phone.dataset.view !== view;
+    for (const b of options.querySelectorAll('button')) b.setAttribute('aria-pressed',String(b.dataset.design===view));
+}
+options.addEventListener('click',e=>{
+    const target=e.target.closest('[data-design]');
+    if (!target) return;
+    if (panel) dismiss();
+    state.view=target.dataset.design;
+    persist();
+    selectDesign(state.view);
+    refresh();
+});
+selectDesign(state.view);
+})();
+</script>
+</body>
+</html>
